@@ -243,18 +243,68 @@ CREATE TABLE webhook_log (
 
 ## Intégration HelloAsso
 
+### 0. Infos HelloAsso du projet
+
+| Champ | Valeur |
+|---|---|
+| Organisation (compte) | Maison des Lycéens du lycée Jean Vilar (MDL) |
+| `HELLOASSO_ORG_SLUG` | `maison-des-lyceens-du-lycee-jean-vilar` |
+| Formulaire (événement) du concert de teasing | MDL's Winter Party - by FestiVilar |
+| `ha_form_type` / `ha_form_slug` | `Event` / `mdl-s-winter-party` |
+| Page publique | https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party |
+| Widget (formulaire complet) | `.../evenements/mdl-s-winter-party/widget` (750 px de haut, ajusté dynamiquement) |
+| Widget bouton | `.../evenements/mdl-s-winter-party/widget-bouton` (70 px) |
+| Widget vignette | `.../evenements/mdl-s-winter-party/widget-vignette` (513 px) |
+
+> Ce formulaire est en **production** (`www.helloasso.com`), pas en sandbox. Pour la synchro API il faut donc `HELLOASSO_API_URL=https://api.helloasso.com` et les clés API **de prod** de la MDL. La sandbox ne sert qu'aux tests, avec un formulaire de test séparé.
+>
+> Les clés (`client_id` / `client_secret`) ne vont **que** dans `.env`, jamais dans git ni dans un message.
+
 ### 1. Widget sur `/reservation`
 
-Le front intègre l'iframe officielle. L'URL est fournie par `GET /api/events/:slug` pour éviter de la coder en dur côté front :
+Le front intègre l'iframe officielle. L'URL est fournie par `GET /api/events/:slug` (`helloasso.widgetUrl`) pour éviter de la coder en dur côté front.
+
+⚠️ **Ne pas coller tel quel le snippet donné par HelloAsso** : il contient un `onload="..."` inline, bloqué par notre CSP (`script-src 'self'`, pas de `unsafe-inline`). Le redimensionnement automatique ne marcherait pas. Version compatible :
 
 ```html
+<!-- front/reservation.html -->
 <iframe
   id="haWidget"
+  title="Billetterie HelloAsso - MDL's Winter Party"
+  allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com"
   allowtransparency="true"
   scrolling="auto"
-  src="https://www.helloasso.com/associations/<org-slug>/evenements/<form-slug>/widget"
+  src="https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party/widget"
   style="width:100%;height:750px;border:none;">
 </iframe>
+<script src="/assets/js/helloasso-widget.js" defer></script>
+```
+
+```js
+// front/assets/js/helloasso-widget.js : ajuste la hauteur de l'iframe
+const frame = document.getElementById('haWidget');
+window.addEventListener('message', (e) => {
+  if (!frame || e.source !== frame.contentWindow) return;
+  if (e.origin !== 'https://www.helloasso.com') return; // n'accepter que HelloAsso
+  const height = Number(e.data && e.data.height);
+  if (Number.isFinite(height) && height > 0 && height < 10000) {
+    frame.style.height = `${height}px`;
+  }
+});
+```
+
+Variantes (même CSP, pas de script nécessaire) :
+
+```html
+<!-- Bouton "Réserver" (ex. sur /home) -->
+<iframe id="haWidgetButton" title="Réserver sur HelloAsso" allowtransparency="true"
+  src="https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party/widget-bouton"
+  style="width:100%;height:70px;border:none;"></iframe>
+
+<!-- Vignette de l'événement -->
+<iframe id="haWidgetVignette" title="MDL's Winter Party sur HelloAsso" allowtransparency="true"
+  src="https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party/widget-vignette"
+  style="width:100%;height:513px;border:none;"></iframe>
 ```
 
 Le paiement se fait entièrement chez HelloAsso, on ne touche à **aucune donnée bancaire**.
@@ -354,7 +404,7 @@ DATABASE_PATH=./data/festivilar.db
 HELLOASSO_API_URL=https://api.helloasso-sandbox.com   # prod : https://api.helloasso.com
 HELLOASSO_CLIENT_ID=
 HELLOASSO_CLIENT_SECRET=
-HELLOASSO_ORG_SLUG=
+HELLOASSO_ORG_SLUG=maison-des-lyceens-du-lycee-jean-vilar
 HELLOASSO_WEBHOOK_SECRET=        # node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 SYNC_INTERVAL_MINUTES=15
 
@@ -458,13 +508,13 @@ Checklist :
 ```json
 {
   "slug": "concert-teasing",
-  "title": "Concert de teasing",
-  "startsAt": "2027-03-14T20:00:00+01:00",
-  "venue": "...",
+  "title": "MDL's Winter Party - by FestiVilar",
+  "startsAt": "2027-02-20T19:00:00+01:00",
+  "venue": "Salle des fêtes Eugène Lacroix, 10 avenue Jean Moulin, 30390 Aramon",
   "description": "...",
   "artists": [{ "name": "...", "bio": "...", "imageUrl": "..." }],
   "helloasso": {
-    "widgetUrl": "https://www.helloasso.com/associations/<org>/evenements/<form>/widget"
+    "widgetUrl": "https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party/widget"
   }
 }
 ```

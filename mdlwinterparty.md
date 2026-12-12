@@ -22,7 +22,7 @@ Une soirée de concerts des groupes lycéens d'Aubanel et de Jean Vilar, organis
 | Lieu | Salle des fêtes Eugène Lacroix |
 | Adresse | 10 avenue Jean Moulin, 30390 Aramon |
 | Tarif | 3 € l'entrée |
-| Billetterie | HelloAsso, accessible depuis le site du FestiVilar |
+| Billetterie | HelloAsso : https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party (aussi intégrée sur festivilar.fr/reservation) |
 | Public | Ouvert à tous |
 | Sur place | Buvette et restauration |
 | Instagram | @festi.vilar |
@@ -45,7 +45,7 @@ Orthographe à respecter :
 |---|---|
 | Organisateur | MDL (Maison des Lycéens), sous la bannière FestiVilar |
 | Lycées représentés sur scène | Lycée Théodore Aubanel (Avignon) et lycée Jean Vilar (Villeneuve-lès-Avignon) |
-| Structure juridique qui encaisse la billetterie | [À COMPLÉTER] (quelle MDL porte le compte HelloAsso) |
+| Structure juridique qui encaisse la billetterie | Maison des Lycéens du lycée Jean Vilar (compte HelloAsso de la MDL) |
 | Responsable général | [À COMPLÉTER] |
 | Adulte référent (CPE / prof / parent) | [À COMPLÉTER] |
 | Contact presse / partenaires | [À COMPLÉTER] |
@@ -84,6 +84,9 @@ Conseils de programmation :
 
 - Tarif unique : 3 €.
 - Vente en ligne sur HelloAsso, lien depuis le site du FestiVilar.
+- Compte : Maison des Lycéens du lycée Jean Vilar (`maison-des-lyceens-du-lycee-jean-vilar`).
+- Lien direct à partager (Instagram, affiches, QR code d'affiche) : https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party
+- Sur le site : widget intégré sur `/reservation` (formulaire complet), et éventuellement le bouton ou la vignette HelloAsso sur `/home`. Détails techniques dans le README, section « Intégration HelloAsso ».
 - Vente sur place : [À COMPLÉTER] (oui / non, même tarif ?)
 - Jauge maximale de la salle : [À COMPLÉTER] **[À VÉRIFIER auprès de la mairie]** ; bloquer la billetterie en ligne un peu en dessous si vente sur place.
 - Contrôle à l'entrée : application HelloAsso Scan pour lire les QR codes des billets.
@@ -225,7 +228,8 @@ Exemple de calcul : 150 entrées x 3 € = 450 € de billetterie, avant buvette
 - [ ] Line-up confirmé et horaires envoyés aux groupes
 - [ ] Salle réservée, convention signée
 - [ ] Assurance et SACEM réglées
-- [ ] Billetterie HelloAsso en ligne (description + bannière + message de remerciement)
+- [x] Formulaire HelloAsso créé (`mdl-s-winter-party`)
+- [ ] Billetterie HelloAsso finalisée (description + bannière + message de remerciement)
 - [ ] Affiche choisie, publiée, affichée dans les lycées
 - [ ] Buvette : stock, prix, caisse
 - [ ] Planning équipe envoyé
