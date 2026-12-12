@@ -156,7 +156,7 @@ Ces points dépendent de la mairie, du lycée et de l'association. À confirmer 
 | Bannières HelloAsso (x3) | 1920 x 500 | `export/Banniere_HelloAsso_*.png` |
 | Sources modifiables | DesignCraft | `MDL_Winter_Party_affiches.designcraft`, `MDL_Winter_Party_bannieres.designcraft` |
 
-Tout est dans `~/claude/winterparty/`.
+Tout est dans le dossier `winterparty/` de l'équipe com'.
 
 ### Identité visuelle
 
