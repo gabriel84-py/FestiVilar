@@ -38,8 +38,9 @@ exports/
 *.csv
 !tests/fixtures/**/*.csv
 
-# ── Front (branche `front`, récupéré via git worktree) ──
-front/
+# ── Front : sur main, front/ est versionné (git subtree de la branche `front`) ──
+# Fichiers lourds ou inutiles en prod côté front
+front/captures/
 
 # ── Logs ─────────────────────────────────────
 logs/
