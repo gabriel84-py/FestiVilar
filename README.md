@@ -9,6 +9,15 @@ API Node.js du site du **FestiVilar**. Elle a trois rôles :
 > **Priorité jusqu'au samedi 20 février 2027 : la [MDL's Winter Party](#mdls-winter-party-priorité-actuelle).** Le site sert d'abord à **prendre les inscriptions** et à savoir combien de personnes viendront. `/home` et `/reservation` mettent la soirée en avant via `GET /api/featured`.
 
 > Branches : `back` pour ce code, `front` pour le front (HTML/CSS/JS vanilla), `main` pour les releases.
+>
+> **Sur `main` (monorepo prêt à déployer)** : le back est à la racine et le front dans `front/` (via `git subtree`). Un `git clone` suivi de `docker compose up -d` suffit. Pour publier une nouvelle version :
+>
+> ```bash
+> git checkout main
+> git merge origin/back                                  # le back
+> git subtree pull --prefix=front origin front -m "release: front"   # le front
+> git push origin main
+> ```
 
 ---
 
@@ -39,13 +48,13 @@ Prérequis : **Node.js ≥ 22.9**.
 ```bash
 git clone https://github.com/gabriel84-py/FestiVilar.git
 cd FestiVilar
-git checkout back
+git checkout back                # sur main, le front est déjà dans front/ : sauter le worktree plus bas
 npm install
 
 cp .env.example .env
 npm run hash-password            # colle la ligne ADMIN_PASSWORD_HASH='...' dans .env
 
-git worktree add front origin/front   # le front, servi par le back
+git worktree add front origin/front   # le front, servi par le back (inutile sur main)
 
 npm run dev                      # http://localhost:3000/home   ·   admin : http://localhost:3000/admin
 ```
@@ -422,8 +431,8 @@ HelloAsso est simulé : aucun appel réseau pendant les tests.
 
 ```bash
 # Sur le VPS (Debian/Ubuntu, Docker installé)
-git clone -b back https://github.com/gabriel84-py/FestiVilar.git festivilar && cd festivilar
-git worktree add front origin/front
+git clone -b main https://github.com/gabriel84-py/FestiVilar.git festivilar && cd festivilar
+# main contient le back ET le front (front/) : rien d'autre à récupérer
 
 cp .env.example .env    # NODE_ENV=production, PUBLIC_URL=https://festivilar.fr, DOMAIN=festivilar.fr,
                         # clés HelloAsso PROD, HELLOASSO_API_URL=https://api.helloasso.com,
@@ -438,7 +447,7 @@ docker compose logs -f api
 **Mettre à jour :**
 
 ```bash
-git pull && git -C front pull
+git pull                 # main : back + front d'un coup
 docker compose up -d --build
 ```
 
