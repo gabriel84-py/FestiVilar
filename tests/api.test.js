@@ -136,3 +136,14 @@ test('/billetterie redirige vers /reservation', () =>
     assert.equal(res.status, 302);
     assert.equal(res.headers.location, '/reservation');
   }));
+
+test('le seed fournit tous les blocs de contenu utilisés par le front', () =>
+  withCtx({}, async (ctx) => {
+    const keys = (page) => request(ctx.app).get(`/api/content/${page}`).then((r) => r.body.blocks.map((b) => b.key));
+    const home = await keys('home');
+    for (const k of ['hero_kicker', 'hero_title', 'hero_subtitle', 'intro', 'cta_label', 'lineup_intro', 'booking_help', 'on_site', 'return_reminder', 'instagram']) {
+      assert.ok(home.includes(k), `bloc home.${k} manquant`);
+    }
+    const about = await keys('about');
+    for (const k of ['title', 'story', 'organisation', 'contact']) assert.ok(about.includes(k), `bloc about.${k} manquant`);
+  }));

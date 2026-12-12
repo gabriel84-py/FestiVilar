@@ -24,15 +24,18 @@ const EVENTS = [
 ];
 
 const CONTENT = [
-  // /home : jusqu'au 20/02/2027, la page sert d'abord à faire réserver
-  { page: 'home', key: 'hero_title', value: "MDL's Winter Party", position: 0 },
-  { page: 'home', key: 'hero_subtitle', value: 'by FestiVilar · Samedi 20 février 2027 · Aramon', position: 1 },
-  { page: 'home', key: 'intro', value: 'Des groupes de lycéens, une vraie scène, 3 €, un samedi soir de février.', position: 2 },
-  { page: 'home', key: 'cta_label', value: 'Réserver ma place (3 €)', position: 3 },
-  { page: 'home', key: 'practical', value: '19h - minuit · Salle des fêtes Eugène Lacroix, 10 avenue Jean Moulin, 30390 Aramon · Ouvert à tous · Buvette et restauration sur place', position: 4 },
+  // /home : jusqu'au 20/02/2027, la page sert d'abord à faire réserver.
+  // Chaque clé correspond à un élément data-block="<clé>" du front.
+  { page: 'home', key: 'hero_kicker', value: 'by FestiVilar', position: 0 },
+  { page: 'home', key: 'hero_title', value: "MDL's Winter Party", position: 1 },
+  { page: 'home', key: 'hero_subtitle', value: 'Des groupes de lycéens, une vraie scène.', position: 2 },
+  { page: 'home', key: 'intro', value: "Les groupes des lycées Aubanel et Jean Vilar en concert, 3 € l'entrée, un samedi soir de février. La soirée qui lance la saison du FestiVilar.", position: 3 },
+  { page: 'home', key: 'cta_label', value: 'Réserver ma place · 3 €', position: 4 },
   { page: 'home', key: 'lineup_intro', value: 'Sur scène : les groupes des lycées Théodore Aubanel (Avignon) et Jean Vilar (Villeneuve-lès-Avignon). Line-up complet bientôt.', position: 5 },
-  { page: 'home', key: 'return_reminder', value: 'La soirée finit à minuit : pense à ton retour avant de venir (covoiturage, parents...).', position: 6 },
-  { page: 'home', key: 'instagram', value: '@festi.vilar', position: 7 },
+  { page: 'home', key: 'booking_help', value: "Réserve en ligne sur la page Billetterie (paiement sécurisé HelloAsso). Tu reçois ton billet avec QR code par e-mail : montre-le à l'entrée, sur ton téléphone ou imprimé.", position: 6 },
+  { page: 'home', key: 'on_site', value: 'Buvette et restauration sur place. Soirée ouverte à tous.', position: 7 },
+  { page: 'home', key: 'return_reminder', value: 'La soirée finit à minuit : pense à ton retour avant de venir (covoiturage, parents...).', position: 8 },
+  { page: 'home', key: 'instagram', value: '@festi.vilar', position: 9 },
   // /about
   { page: 'about', key: 'title', value: 'À propos du FestiVilar', position: 0 },
   { page: 'about', key: 'story', value: "Le FestiVilar est le festival porté par les lycéens. La MDL's Winter Party le fait vivre entre deux éditions : une soirée conviviale où les groupes lycéens jouent devant leurs amis, leurs familles et le public local.", position: 1 },

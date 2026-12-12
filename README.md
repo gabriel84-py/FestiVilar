@@ -259,62 +259,25 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 - `ticketsSold` n'apparaît que si `PUBLIC_STATS=true`.
 - Le même format est renvoyé par `GET /api/events/:slug`.
 
-`GET /api/content/home` : les textes éditables depuis l'admin
+`GET /api/content/home` et `/api/content/about` : les textes éditables depuis l'admin. Chaque clé remplit l'élément `data-block="<clé>"` du front.
 
-```json
-{
-  "page": "home",
-  "blocks": [
-    { "key": "hero_title", "value": "MDL's Winter Party" },
-    { "key": "hero_subtitle", "value": "by FestiVilar · Samedi 20 février 2027 · Aramon" },
-    { "key": "intro", "value": "Des groupes de lycéens, une vraie scène, 3 €, un samedi soir de février." },
-    { "key": "cta_label", "value": "Réserver ma place (3 €)" },
-    { "key": "practical", "value": "19h - minuit · Salle des fêtes Eugène Lacroix, ..." },
-    { "key": "lineup_intro", "value": "Sur scène : les groupes des lycées ..." },
-    { "key": "return_reminder", "value": "La soirée finit à minuit : pense à ton retour avant de venir ..." },
-    { "key": "instagram", "value": "@festi.vilar" }
-  ]
-}
+| Page | Clés |
+|---|---|
+| `home` | `hero_kicker`, `hero_title`, `hero_subtitle`, `intro`, `cta_label`, `lineup_intro`, `booking_help`, `on_site`, `return_reminder`, `instagram` |
+| `about` | `title`, `story`, `organisation`, `contact` |
+
+Le front remplit aussi, à partir de `/api/featured`, les éléments `data-event`, `data-date`, `data-date-long`, `data-hours`, `data-doors`, `data-venue`, `data-address`, `data-place`, `data-price`, `data-map`, `data-countdown`, `data-artists` et `data-cta`.
+
+**Widget HelloAsso** : c'est implémenté dans le front (`assets/site.js`, fonction `booking`). Le snippet donné par HelloAsso contient un `onload="..."` inline, bloqué par la CSP : le front crée donc l'iframe en JS. Elle porte `allow="payment ..."`, et l'URL est validée : seul un widget `www.helloasso(-sandbox).com` est accepté. Le front écoute aussi les messages de hauteur (uniquement ceux de l'iframe, avec une origine HelloAsso vérifiée) et propose un lien de secours vers la page HelloAsso. Si `bookingOpen` vaut `false`, pas d'iframe : le front affiche « Billetterie fermée » ou « bientôt disponible ».
+
+**Tester le front avec le back** (depuis la racine du back) :
+
+```bash
+git worktree add front origin/front   # ou : FRONT_DIR=/chemin/vers/le/front dans .env
+npm run dev                           # http://localhost:3000/home
 ```
 
-**`/reservation`** : ne colle pas le snippet HelloAsso tel quel. Son `onload="..."` inline est bloqué par la CSP. Passe par un fichier JS :
-
-```html
-<!-- front/reservation.html -->
-<div id="billetterie"></div>
-<p id="billetterie-fermee" hidden>La billetterie est fermée.</p>
-<script src="/assets/js/reservation.js" type="module"></script>
-```
-
-```js
-// front/assets/js/reservation.js
-const box = document.getElementById('billetterie');
-const { event } = await (await fetch('/api/featured')).json();
-
-if (!event || !event.bookingOpen || !event.helloasso) {
-  document.getElementById('billetterie-fermee').hidden = false;
-} else {
-  const iframe = document.createElement('iframe');
-  iframe.id = 'haWidget';
-  iframe.title = `Billetterie HelloAsso - ${event.title}`;
-  iframe.src = event.helloasso.widgetUrl;
-  iframe.setAttribute('allow', "payment 'self' https://paymenthub.helloassopay.com https://helloasso.com");
-  iframe.setAttribute('allowtransparency', 'true');
-  iframe.style.cssText = 'width:100%;height:750px;border:none';
-  box.append(iframe);
-
-  // Hauteur auto : on n'accepte que les messages de cette iframe, venant de HelloAsso
-  window.addEventListener('message', (e) => {
-    if (e.source !== iframe.contentWindow || !/^https:\/\/www\.helloasso(-sandbox)?\.com$/.test(e.origin)) return;
-    const height = Number(e.data && e.data.height);
-    if (Number.isFinite(height) && height > 0 && height < 10000) iframe.style.height = `${height}px`;
-  });
-}
-```
-
-(Le script est chargé en `type="module"`, ce qui permet le `await` au premier niveau et respecte la CSP.)
-
-**`/home`** : afficher `hero_title` et `hero_subtitle`, le compte à rebours calculé depuis `startsAt`, un gros bouton `cta_label` vers `/reservation` (ou le widget bouton `helloasso.widgetButtonUrl`), puis `practical` et `return_reminder`.
+Le front a aussi son propre aperçu sans back (`node preview.mjs`, avec des données factices) et un test navigateur (`check.cjs`).
 
 Erreurs : `{ "error": { "code": "NOT_FOUND", "message": "..." } }`.
 
