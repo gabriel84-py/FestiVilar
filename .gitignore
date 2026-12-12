@@ -1,8 +1,110 @@
-node_modules/
+# ─────────────────────────────────────────────
+#  FestiVilar — back-end (Node.js / Express)
+# ─────────────────────────────────────────────
+
+# ── Secrets / environnement ──────────────────
+# On ne versionne JAMAIS les vrais .env (clés HelloAsso, hash admin, session secret)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# ── Dépendances ──────────────────────────────
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+!.yarn/releases
+.pnp.*
+
+# ── Base de données SQLite (données perso → RGPD) ──
 data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+*.backup
+
+# ── Exports (listes d'entrée, noms/emails) ───
+exports/
+*.csv
+!tests/fixtures/**/*.csv
+
+# ── Front (branche `front`, récupéré via git worktree) ──
 front/
-.idea/
-.venv/
-.DS_Store
+
+# ── Logs ─────────────────────────────────────
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Tests / couverture ───────────────────────
+coverage/
+.nyc_output/
+*.lcov
+junit.xml
+
+# ── Build / cache ────────────────────────────
+dist/
+build/
+.cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+tmp/
+temp/
+
+# ── Runtime ──────────────────────────────────
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ── Docker (volumes locaux) ──────────────────
+docker-compose.override.yml
+caddy_data/
+caddy_config/
+
+# ── IDE / éditeurs ───────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.iml
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-workspace
+
+# ── Python (venv créé par PyCharm) ───────────
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ── OS ───────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ── Outils de tunnel (test webhook en local) ─
+.cloudflared/
+ngrok.yml
