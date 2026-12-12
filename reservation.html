@@ -3,37 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Retrouve les informations de réservation du concert de lancement de FestiVilar et la billetterie HelloAsso.">
-  <title>FestiVilar | Billetterie</title>
+  <meta name="description" content="Réserve ta place pour la MDL's Winter Party by FestiVilar, samedi 20 février 2027 à Aramon. Entrée 3 €, billetterie HelloAsso.">
+  <title>Billetterie | MDL's Winter Party by FestiVilar</title>
   <link rel="icon" href="/assets/sun.svg">
   <link rel="preload" href="/assets/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="module" src="/assets/site.js"></script>
 </head>
-<body id="top">
+<body id="top" data-page="reservation">
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header>
     <a class="logo" href="/home" aria-label="FestiVilar, accueil"><img src="/assets/sun.svg" width="46" height="46" alt="">FestiVilar</a>
     <button hidden type="button" aria-controls="menu" aria-expanded="false">Menu</button>
     <nav id="menu" aria-label="Navigation principale">
-      <a href="/home#festival">Le festival</a>
+      <a href="/home#soiree">La soirée</a>
       <a href="/home#programme">Programmation</a>
       <a href="/home#infos">Infos pratiques</a>
+      <a href="/about">À propos</a>
     </nav>
     <a class="ticket" href="/home">← Accueil</a>
   </header>
   <main id="contenu">
     <section class="booking">
       <h1>Billetterie</h1>
-      <h2 data-event>Concert de lancement</h2>
-      <p><span data-date>Date à venir</span> / <span data-venue>Lieu à venir</span></p>
+      <h2 data-event>MDL's Winter Party</h2>
+      <p><span data-date>Samedi 20 février 2027 · 19h</span> / <span data-place>Salle des fêtes Eugène Lacroix, Aramon</span></p>
+      <p data-price>3 € l'entrée</p>
     </section>
     <section class="form">
-      <h2 role="status">Ouverture à venir</h2>
-      <p>La réservation se fait sur HelloAsso. Le formulaire et les tarifs seront disponibles ici dès l’ouverture.</p>
-      <small>L’équipe du festival utilise les noms et adresses e-mail transmis par HelloAsso pour gérer les entrées et communiquer sur l’événement.</small>
+      <h2 role="status">Chargement de la billetterie…</h2>
+      <p>La réservation se fait sur HelloAsso, la plateforme de paiement de la Maison des Lycéens.</p>
+      <small>La Maison des Lycéens du lycée Jean Vilar (organisatrice) utilise les noms et adresses e-mail transmis par HelloAsso uniquement pour gérer les entrées de la soirée et te contacter à son sujet. Ces données ne sont conservées que le temps nécessaire à l'organisation.</small>
     </section>
   </main>
-  <footer><a class="logo" href="/home"><img src="/assets/sun.svg" width="40" height="40" alt="">FestiVilar</a><a href="#top">Haut de page ↑</a></footer>
+  <footer>
+    <a class="logo" href="/home"><img src="/assets/sun.svg" width="40" height="40" alt="">FestiVilar</a>
+    <span class="links">
+      <a href="/about">À propos</a>
+      <a data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="#top">Haut de page ↑</a>
+    </span>
+  </footer>
 </body>
 </html>
