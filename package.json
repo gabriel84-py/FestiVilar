@@ -1,0 +1,28 @@
+{
+  "name": "festivilar-back",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Back-end du site FestiVilar (billetterie HelloAsso, contenu, admin)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0",
+    "supertest": "^7.3.2"
+  }
+}
