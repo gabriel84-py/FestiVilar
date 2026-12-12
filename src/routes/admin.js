@@ -10,6 +10,7 @@ import {
 } from '../middlewares/security.js';
 import { toAdminEvent, toArtist } from '../db/repos.js';
 import { toCsv, centsToEuros } from '../lib/csv.js';
+import { timingErrors } from '../lib/eventTiming.js';
 import { purgeEventPersonalData } from '../services/maintenance.js';
 import {
   parse,
@@ -82,6 +83,17 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
   // Tout ce qui suit nécessite d'être connecté
   router.use(authed);
 
+  // Dates cohérentes une fois fusionnées avec l'existant (portes <= début < fin)
+  const checkTiming = (existing, input) => {
+    const pick = (key, col) => (input[key] !== undefined ? input[key] : existing?.[col] ?? null);
+    const errors = timingErrors({
+      starts_at: pick('startsAt', 'starts_at'),
+      ends_at: pick('endsAt', 'ends_at'),
+      doors_at: pick('doorsAt', 'doors_at'),
+    });
+    if (errors.length) throw new HttpError(400, 'VALIDATION_ERROR', 'Données invalides', errors);
+  };
+
   const findEvent = (slug) => {
     const event = repos.events.bySlug(slug);
     if (!event) throw new HttpError(404, 'NOT_FOUND', 'Événement introuvable');
@@ -90,13 +102,20 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
 
   // ---------- Dashboard ----------
 
+  // L'événement à la une (la Winter Party jusqu'au 20/02/2027) arrive en
+  // premier, puis les autres à venir, puis les passés.
   router.get('/dashboard', (req, res) => {
-    res.json({
-      events: repos.events.all().map((e) => ({
+    const featured = repos.events.featured();
+    const rank = (e) => (e.id === featured?.id ? 0 : e.status === 'past' ? 2 : 1);
+    const events = repos.events
+      .all()
+      .map((e) => ({
         ...toAdminEvent(e, { helloasso: ha }),
+        featured: e.id === featured?.id,
         stats: repos.stats.forEvent(e),
-      })),
-    });
+      }))
+      .sort((a, b) => rank(a) - rank(b));
+    res.json({ events });
   });
 
   // ---------- Événements ----------
@@ -107,6 +126,7 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
 
   router.post('/events', (req, res) => {
     const input = parse(eventCreateSchema, req.body);
+    checkTiming(null, input);
     if (repos.events.bySlug(input.slug)) throw new HttpError(409, 'SLUG_TAKEN', 'Ce slug existe déjà');
     const event = repos.events.create(input);
     res.status(201).json(toAdminEvent(event, { helloasso: ha }));
@@ -124,6 +144,7 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
   router.put('/events/:slug', (req, res) => {
     const event = findEvent(req.params.slug);
     const input = parse(eventUpdateSchema, req.body);
+    checkTiming(event, input);
     res.json(toAdminEvent(repos.events.update(event.id, input), { helloasso: ha }));
   });
 

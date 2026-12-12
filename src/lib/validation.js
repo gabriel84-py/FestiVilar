@@ -35,12 +35,19 @@ const imageUrl = z
   .nullable()
   .optional();
 
+const isoDate = z.iso.datetime({ offset: true }).nullable().optional();
+
 export const eventCreateSchema = z.object({
   slug: slugSchema,
   title: z.string().trim().min(1).max(200),
   description: nullableText(5000),
-  startsAt: z.iso.datetime({ offset: true }).nullable().optional(),
+  startsAt: isoDate,
+  endsAt: isoDate,
+  doorsAt: isoDate,
   venue: nullableText(300),
+  address: nullableText(300),
+  priceCents: z.number().int().min(0).max(100000).nullable().optional(),
+  capacity: z.number().int().min(1).max(100000).nullable().optional(),
   haFormSlug: z
     .string()
     .trim()

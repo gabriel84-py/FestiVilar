@@ -35,6 +35,7 @@ test('GET /api/content/<inconnue> -> 404', () =>
 
 test('un event non publié est invisible', () =>
   withCtx({}, async (ctx) => {
+    ctx.services.repos.events.update(ctx.services.repos.events.bySlug(TEASING_SLUG).id, { published: false });
     assert.deepEqual((await request(ctx.app).get('/api/events')).body.events, []);
     assert.equal((await request(ctx.app).get(`/api/events/${TEASING_SLUG}`)).status, 404);
   }));
@@ -81,4 +82,57 @@ test('stats publiques activées : nombre de billets valides uniquement', () =>
     const res = await request(ctx.app).get(`/api/events/${TEASING_SLUG}/stats`);
     assert.equal(res.status, 200);
     assert.deepEqual(res.body, { slug: TEASING_SLUG, ticketsSold: 2 });
+  }));
+
+test('la Winter Party est seedée, publiée et à la une avec ses infos pratiques', () =>
+  withCtx({}, async (ctx) => {
+    const res = await request(ctx.app).get('/api/featured');
+    assert.equal(res.status, 200);
+    const ev = res.body.event;
+    assert.equal(ev.slug, 'winter-party');
+    assert.equal(ev.title, "MDL's Winter Party - by FestiVilar");
+    assert.equal(ev.startsAt, '2027-02-20T19:00:00+01:00');
+    assert.equal(ev.address, '10 avenue Jean Moulin, 30390 Aramon');
+    assert.equal(ev.priceCents, 300);
+    assert.equal(ev.status, 'upcoming');
+    assert.equal(ev.bookingOpen, true);
+    assert.equal(
+      ev.helloasso.widgetUrl,
+      'https://www.helloasso-sandbox.com/associations/mdl-test/evenements/mdl-s-winter-party/widget',
+    );
+    assert.match(ev.helloasso.widgetButtonUrl, /\/widget-bouton$/);
+    assert.equal(ev.ticketsSold, undefined); // PUBLIC_STATS=false
+    assert.equal(ev.capacity, undefined); // jauge : admin uniquement
+  }));
+
+test('après la soirée : plus à la une, billetterie fermée', () =>
+  withCtx({}, async (ctx) => {
+    const ev = ctx.services.repos.events.bySlug(TEASING_SLUG);
+    ctx.services.repos.events.update(ev.id, { startsAt: '2026-01-10T19:00:00+01:00', endsAt: '2026-01-11T00:00:00+01:00' });
+    assert.deepEqual((await request(ctx.app).get('/api/featured')).body, { event: null });
+    const detail = await request(ctx.app).get(`/api/events/${TEASING_SLUG}`);
+    assert.equal(detail.body.status, 'past');
+    assert.equal(detail.body.bookingOpen, false);
+  }));
+
+test('le prochain événement publié prend le relais à la une', () =>
+  withCtx({}, async (ctx) => {
+    const { repos } = ctx.services;
+    repos.events.update(repos.events.bySlug(TEASING_SLUG).id, { startsAt: '2026-01-10T19:00:00+01:00', endsAt: null });
+    repos.events.create({ slug: 'festival-2027', title: 'FestiVilar 2027', startsAt: '2027-06-20T18:00:00+02:00', published: true });
+    assert.equal((await request(ctx.app).get('/api/featured')).body.event.slug, 'festival-2027');
+  }));
+
+test('/api/featured expose le compteur si PUBLIC_STATS=true', () =>
+  withCtx({ env: { PUBLIC_STATS: 'true' } }, async (ctx) => {
+    const ev = ctx.services.repos.events.update(ctx.services.repos.events.bySlug(TEASING_SLUG).id, { haFormSlug: 'teasing' });
+    ctx.services.sync.upsertOrder(ev, haOrder(1));
+    assert.equal((await request(ctx.app).get('/api/featured')).body.event.ticketsSold, 1);
+  }));
+
+test('/billetterie redirige vers /reservation', () =>
+  withCtx({}, async (ctx) => {
+    const res = await request(ctx.app).get('/billetterie');
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.location, '/reservation');
   }));

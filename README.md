@@ -4,7 +4,9 @@ API Node.js du site du **FestiVilar**. Elle a trois rôles :
 
 1. **Présenter le festival** : le contenu de `/home` et `/about` est servi par l'API et s'édite depuis un back-office.
 2. **Gérer la billetterie** via HelloAsso, avec un widget intégré sur `/reservation` et des e-billets à QR code.
-3. **Savoir combien de personnes viendront** au concert de teasing (et aux prochains événements), grâce à la synchro des commandes HelloAsso.
+3. **Savoir combien de personnes viendront** à la MDL's Winter Party, le concert de teasing (et aux prochains événements), grâce à la synchro des commandes HelloAsso.
+
+> **Priorité jusqu'au samedi 20 février 2027 : la [MDL's Winter Party](#mdls-winter-party-priorité-actuelle).** Le site sert d'abord à **prendre les inscriptions** et à savoir combien de personnes viendront. `/home` et `/reservation` mettent la soirée en avant via `GET /api/featured`.
 
 > Branches : `back` pour ce code, `front` pour le front (HTML/CSS/JS vanilla), `main` pour les releases.
 
@@ -48,7 +50,34 @@ git worktree add front origin/front   # le front, servi par le back
 npm run dev                      # http://localhost:3000/home   ·   admin : http://localhost:3000/admin
 ```
 
-Au démarrage, le serveur applique les migrations et crée l'event `concert-teasing` (non publié) avec le contenu de départ. Sans clés HelloAsso, tout fonctionne sauf la synchro.
+Au démarrage, le serveur applique les migrations et crée l'événement `winter-party` (**publié**, lié au formulaire HelloAsso `mdl-s-winter-party`) avec les textes de départ. Sans clés HelloAsso, tout fonctionne sauf la synchro.
+
+---
+
+## MDL's Winter Party (priorité actuelle)
+
+Infos complètes : `mdlwinterparty.md` (branche `main`). Ce que le back en reprend :
+
+| Champ | Valeur en base (modifiable dans l'admin) |
+|---|---|
+| Slug | `winter-party` |
+| Titre | MDL's Winter Party - by FestiVilar |
+| Date | samedi 20 février 2027, 19h - minuit (`2027-02-20T19:00:00+01:00` → `2027-02-21T00:00:00+01:00`) |
+| Ouverture des portes | à compléter (conseil de la fiche : 18h45) |
+| Lieu | Salle des fêtes Eugène Lacroix, 10 avenue Jean Moulin, 30390 Aramon |
+| Tarif | 3 € |
+| Jauge | à compléter (à vérifier auprès de la mairie) : sert au taux de remplissage dans l'admin |
+| HelloAsso | asso `maison-des-lyceens-du-lycee-jean-vilar`, formulaire `Event` / `mdl-s-winter-party` |
+
+**Ce que fait le site jusqu'à la soirée :**
+
+1. **`/home` pousse à réserver.** `GET /api/featured` renvoie la soirée (date, lieu, tarif, URLs HelloAsso, `bookingOpen: true`). Le front affiche le bouton « Réserver ma place » et le compte à rebours.
+2. **`/reservation` affiche le widget HelloAsso** de la soirée (même endpoint).
+3. **Lien court pour les affiches et les stories** : `festivilar.fr/billetterie` (ou `/billets`) redirige vers `/reservation`.
+4. **Admin, tableau de bord** : la soirée est épinglée en haut, avec le nombre d'inscrits, J-x, `+N` sur 24 h et 7 jours, la jauge et un graphe des inscriptions par jour. Ça permet de voir si la com marche (annonce à J-6 semaines, billetterie à J-5, rappel à J-3...).
+5. **Après le 21/02/2027 à 00h** : la soirée passe en `past`, `bookingOpen` devient `false` et `/api/featured` passe au prochain événement publié (ou `null`). Le front retombe alors sur la présentation du festival, sans redéploiement.
+
+> ⚠️ Le formulaire est sur HelloAsso **prod**. Pour compter les inscrits, il faut `HELLOASSO_API_URL=https://api.helloasso.com` et les clés API **prod** de la MDL dans `.env`. Avec des clés sandbox, la synchro de ce formulaire échoue (introuvable) : c'est normal.
 
 ---
 
@@ -105,7 +134,7 @@ src/
 ├── db/
 │   ├── index.js              # connexion SQLite (WAL, foreign keys)
 │   ├── migrate.js            # runner de migrations transactionnel
-│   ├── migrations/           # 001_init.sql, 002_sync_admin.sql
+│   ├── migrations/           # 001_init, 002_sync_admin, 003_winter_party
 │   ├── repos.js              # toutes les requêtes SQL + sérialisation
 │   └── seed.js               # event teasing + contenu initial (idempotent)
 ├── services/
@@ -124,6 +153,7 @@ src/
 │   └── security.js           # session admin, anti-CSRF, no-store
 ├── lib/
 │   ├── validation.js         # schémas zod
+│   ├── eventTiming.js        # statut, billetterie ouverte, J-x
 │   └── csv.js                # export CSV anti-injection de formules
 └── admin-ui/                 # back-office (HTML/CSS/JS vanilla)
 tests/                        # 50 tests (node:test)
@@ -139,6 +169,7 @@ Dockerfile · docker-compose.yml · Caddyfile
 | Méthode | Route | Réponse |
 |---|---|---|
 | GET | `/` | `302` → `/home` |
+| GET | `/billetterie`, `/billets` | `302` → `/reservation` (lien court pour les affiches) |
 | GET | `/home`, `/about`, `/reservation` | `front/<page>.html` |
 | GET | `/assets/*` | CSS / JS / images du front |
 | GET | autre | `404` → `front/404.html` |
@@ -151,6 +182,7 @@ Seules ces pages sont servies, aucun chemin fourni par l'utilisateur n'atteint l
 |---|---|---|
 | GET | `/api/health` | état du serveur et de la base (`503` si la base est KO) |
 | GET | `/api/content/:page` | blocs de contenu de `home` ou `about` |
+| GET | `/api/featured` | **événement à la une** (la Winter Party jusqu'au 20/02/2027), ou `{ "event": null }` |
 | GET | `/api/events` | événements **publiés** |
 | GET | `/api/events/:slug` | détail, artistes et URL du widget HelloAsso |
 | GET | `/api/events/:slug/stats` | nombre de billets vendus. **Désactivé par défaut** (`PUBLIC_STATS=false`) |
@@ -194,49 +226,95 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 - La CSP n'autorise que les scripts **du site lui-même** (`script-src 'self'`) : pas de `<script>` inline, pas de `onclick="..."`, pas de CDN. Les iframes HelloAsso sont autorisées.
 - **Affiche le contenu avec `textContent`, jamais `innerHTML`.**
 
-`GET /api/content/home`
+`GET /api/featured` : **l'endpoint principal pour `/home` et `/reservation`**
+
+```json
+{
+  "event": {
+    "slug": "winter-party",
+    "title": "MDL's Winter Party - by FestiVilar",
+    "description": "Une soirée de concerts des groupes lycéens d'Aubanel et de Jean Vilar...",
+    "startsAt": "2027-02-20T19:00:00+01:00",
+    "endsAt": "2027-02-21T00:00:00+01:00",
+    "doorsAt": null,
+    "venue": "Salle des fêtes Eugène Lacroix",
+    "address": "10 avenue Jean Moulin, 30390 Aramon",
+    "priceCents": 300,
+    "status": "upcoming",
+    "bookingOpen": true,
+    "artists": [],
+    "helloasso": {
+      "pageUrl": "https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party",
+      "widgetUrl": ".../mdl-s-winter-party/widget",
+      "widgetButtonUrl": ".../mdl-s-winter-party/widget-bouton",
+      "widgetVignetteUrl": ".../mdl-s-winter-party/widget-vignette"
+    }
+  }
+}
+```
+
+- `status` : `tba` (date pas fixée), `upcoming`, `ongoing`, `past`.
+- `bookingOpen` : afficher le bouton et le widget seulement si `true`. Sinon, afficher « Billetterie fermée ».
+- `event` vaut `null` s'il n'y a aucun événement à venir : afficher alors la présentation du festival.
+- `ticketsSold` n'apparaît que si `PUBLIC_STATS=true`.
+- Le même format est renvoyé par `GET /api/events/:slug`.
+
+`GET /api/content/home` : les textes éditables depuis l'admin
 
 ```json
 {
   "page": "home",
   "blocks": [
-    { "key": "hero_title", "value": "FestiVilar" },
-    { "key": "hero_subtitle", "value": "Le festival arrive bientôt." },
-    { "key": "intro", "value": "Rendez-vous au concert de teasing pour lancer l'aventure !" }
+    { "key": "hero_title", "value": "MDL's Winter Party" },
+    { "key": "hero_subtitle", "value": "by FestiVilar · Samedi 20 février 2027 · Aramon" },
+    { "key": "intro", "value": "Des groupes de lycéens, une vraie scène, 3 €, un samedi soir de février." },
+    { "key": "cta_label", "value": "Réserver ma place (3 €)" },
+    { "key": "practical", "value": "19h - minuit · Salle des fêtes Eugène Lacroix, ..." },
+    { "key": "lineup_intro", "value": "Sur scène : les groupes des lycées ..." },
+    { "key": "return_reminder", "value": "La soirée finit à minuit : pense à ton retour avant de venir ..." },
+    { "key": "instagram", "value": "@festi.vilar" }
   ]
 }
 ```
 
-`GET /api/events/concert-teasing`
+**`/reservation`** : ne colle pas le snippet HelloAsso tel quel. Son `onload="..."` inline est bloqué par la CSP. Passe par un fichier JS :
 
-```json
-{
-  "slug": "concert-teasing",
-  "title": "Concert de teasing",
-  "description": "...",
-  "startsAt": "2027-03-14T19:00:00.000Z",
-  "venue": "...",
-  "artists": [{ "id": 1, "name": "...", "bio": "...", "imageUrl": "https://...", "position": 0 }],
-  "helloasso": {
-    "pageUrl": "https://www.helloasso.com/associations/<asso>/evenements/<formulaire>",
-    "widgetUrl": "https://www.helloasso.com/associations/<asso>/evenements/<formulaire>/widget"
-  }
-}
+```html
+<!-- front/reservation.html -->
+<div id="billetterie"></div>
+<p id="billetterie-fermee" hidden>La billetterie est fermée.</p>
+<script src="/assets/js/reservation.js" type="module"></script>
 ```
-
-`helloasso` vaut `null` tant qu'aucun formulaire n'est lié. Exemple pour `/reservation` :
 
 ```js
-const res = await fetch('/api/events/concert-teasing');
-const ev = await res.json();
-if (ev.helloasso) {
+// front/assets/js/reservation.js
+const box = document.getElementById('billetterie');
+const { event } = await (await fetch('/api/featured')).json();
+
+if (!event || !event.bookingOpen || !event.helloasso) {
+  document.getElementById('billetterie-fermee').hidden = false;
+} else {
   const iframe = document.createElement('iframe');
-  iframe.src = ev.helloasso.widgetUrl;
-  iframe.style.cssText = 'width:100%;height:750px;border:none';
+  iframe.id = 'haWidget';
+  iframe.title = `Billetterie HelloAsso - ${event.title}`;
+  iframe.src = event.helloasso.widgetUrl;
+  iframe.setAttribute('allow', "payment 'self' https://paymenthub.helloassopay.com https://helloasso.com");
   iframe.setAttribute('allowtransparency', 'true');
-  document.querySelector('#billetterie').append(iframe);
+  iframe.style.cssText = 'width:100%;height:750px;border:none';
+  box.append(iframe);
+
+  // Hauteur auto : on n'accepte que les messages de cette iframe, venant de HelloAsso
+  window.addEventListener('message', (e) => {
+    if (e.source !== iframe.contentWindow || !/^https:\/\/www\.helloasso(-sandbox)?\.com$/.test(e.origin)) return;
+    const height = Number(e.data && e.data.height);
+    if (Number.isFinite(height) && height > 0 && height < 10000) iframe.style.height = `${height}px`;
+  });
 }
 ```
+
+(Le script est chargé en `type="module"`, ce qui permet le `await` au premier niveau et respecte la CSP.)
+
+**`/home`** : afficher `hero_title` et `hero_subtitle`, le compte à rebours calculé depuis `startsAt`, un gros bouton `cta_label` vers `/reservation` (ou le widget bouton `helloasso.widgetButtonUrl`), puis `practical` et `return_reminder`.
 
 Erreurs : `{ "error": { "code": "NOT_FOUND", "message": "..." } }`.
 
@@ -276,8 +354,8 @@ Erreurs : `{ "error": { "code": "NOT_FOUND", "message": "..." } }`.
 
 Sur `/admin/`, avec l'identifiant `ADMIN_USERNAME` et le mot de passe hashé dans `ADMIN_PASSWORD_HASH` :
 
-- **Tableau de bord** : personnes attendues, commandes, montant, détail par tarif, état de la synchro, bouton de resynchro, liste des commandes avec les liens vers les billets, **export CSV de la liste d'entrée**.
-- **Événements** : création, modification (date, lieu, slug HelloAsso, publication), artistes, suppression, purge RGPD.
+- **Tableau de bord** : l'événement à la une en premier (la Winter Party), avec les personnes inscrites, J-x, les inscriptions des dernières 24 h et des 7 derniers jours, la jauge (taux de remplissage), un graphe des inscriptions par jour, puis commandes, montant, détail par tarif, état de la synchro, bouton de resynchro, liste des commandes avec les liens vers les billets, **export CSV de la liste d'entrée**.
+- **Événements** : création, modification (portes, début, fin, lieu, adresse, tarif, jauge, slug HelloAsso, publication), artistes, suppression, purge RGPD.
 - **Contenu** : édition des textes de `/home` et `/about`.
 - **Webhooks** : derniers appels reçus et leurs erreurs.
 
@@ -429,7 +507,9 @@ docker compose up -d --build
 - [x] Client HelloAsso, synchro, webhook
 - [x] Back-office : login, dashboard, CSV, édition, purge RGPD
 - [x] Docker, Caddy
-- [ ] Brancher la vraie billetterie (slugs MDL) et tester en sandbox
+- [x] Brancher la billetterie de la Winter Party (slugs MDL)
+- [ ] Clés API prod de la MDL dans `.env` et première synchro
+- [ ] Renseigner la jauge et l'heure d'ouverture des portes dans l'admin
 - [ ] Acheter le domaine, déployer sur le VPS
 - [ ] Décider si le compteur est public (`PUBLIC_STATS`)
 - [ ] Tester le scan des billets avec l'appli HelloAsso

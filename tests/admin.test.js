@@ -201,3 +201,40 @@ test('contenu : clé invalide refusée, suppression', () =>
     assert.equal((await agent.delete('/admin/api/content/about/faq')).status, 204);
     assert.equal((await agent.delete('/admin/api/content/about/faq')).status, 404);
   }));
+
+test('dashboard : Winter Party à la une, jauge, rythme des inscriptions', () =>
+  withCtx({}, async (ctx, agent) => {
+    await login(agent);
+    const { repos, sync } = ctx.services;
+    const ev = repos.events.update(repos.events.bySlug(TEASING_SLUG).id, { capacity: 200 });
+    const recent = new Date(Date.now() - 3600 * 1000).toISOString();
+    sync.upsertOrder(ev, { ...haOrder(1), date: recent });
+    sync.upsertOrder(ev, haOrder(2)); // 2027-02-01 dans le futur : compte dans 24 h aussi
+    repos.events.create({ slug: 'vieux', title: 'Ancien', startsAt: '2025-01-01T20:00:00+01:00', published: true });
+
+    const dash = await agent.get('/admin/api/dashboard');
+    const [first] = dash.body.events;
+    assert.equal(first.slug, TEASING_SLUG);
+    assert.equal(first.featured, true);
+    assert.equal(first.status, 'upcoming');
+    assert.ok(first.daysLeft > 0);
+    assert.equal(first.stats.tickets, 2);
+    assert.equal(first.stats.capacity, 200);
+    assert.equal(first.stats.fillRate, 1);
+    assert.ok(first.stats.last24h >= 1);
+    assert.equal(first.stats.daily.length, 2);
+    assert.equal(dash.body.events.at(-1).slug, 'vieux');
+  }));
+
+test('événement : dates incohérentes refusées', () =>
+  withCtx({}, async (ctx, agent) => {
+    await login(agent);
+    const bad = await agent.put(`/admin/api/events/${TEASING_SLUG}`).send({ endsAt: '2027-02-20T18:00:00+01:00' });
+    assert.equal(bad.status, 400);
+    assert.equal(bad.body.error.details[0].path, 'endsAt');
+    const doors = await agent.put(`/admin/api/events/${TEASING_SLUG}`).send({ doorsAt: '2027-02-20T18:45:00+01:00', capacity: 250, priceCents: 300 });
+    assert.equal(doors.status, 200);
+    assert.equal(doors.body.doorsAt, '2027-02-20T18:45:00+01:00');
+    assert.equal(doors.body.capacity, 250);
+    assert.equal((await agent.put(`/admin/api/events/${TEASING_SLUG}`).send({ capacity: 0 })).status, 400);
+  }));

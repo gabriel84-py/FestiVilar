@@ -46,6 +46,21 @@ export function apiRouter({ db, config, services }) {
     });
   });
 
+  // Événement à la une : ce que /home et /reservation doivent afficher.
+  // Jusqu'au 20/02/2027 minuit : la MDL's Winter Party. Ensuite, le prochain
+  // événement publié, ou null (le front affiche alors la présentation du festival).
+  router.get('/featured', (req, res) => {
+    const event = repos.events.featured();
+    publicCache(res);
+    if (!event) return res.json({ event: null });
+    res.json({
+      event: {
+        ...toPublicEvent(event, { artists: repos.artists.byEvent(event.id), helloasso: config.helloasso }),
+        ...(config.publicStats ? { ticketsSold: repos.stats.forEvent(event).tickets } : {}),
+      },
+    });
+  });
+
   const findPublished = (slug) => {
     const event = repos.events.bySlug(slug);
     if (!event || event.published !== 1) throw new HttpError(404, 'NOT_FOUND', 'Événement introuvable');

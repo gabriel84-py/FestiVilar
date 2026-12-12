@@ -14,6 +14,8 @@ export function pagesRouter(config) {
   const router = express.Router();
 
   router.get('/', (req, res) => res.redirect(302, '/home'));
+  // Lien court pour les affiches, stories et QR codes : festivilar.fr/billetterie
+  router.get(['/billetterie', '/billets'], (req, res) => res.redirect(302, '/reservation'));
 
   // Assets statiques du front (CSS, JS, images)
   router.use(

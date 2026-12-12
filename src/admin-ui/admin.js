@@ -22,6 +22,7 @@ function h(tag, attrs = {}, ...children) {
 
 const euros = (cents) => ((cents ?? 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) : '—');
+const localToIso = (v) => (v ? new Date(v).toISOString() : null);
 const toLocalInput = (iso) => {
   if (!iso) return '';
   const d = new Date(iso);
@@ -135,6 +136,45 @@ function syncBadge(ev) {
   return h('span', { class: 'badge ok' }, `synchro ${fmtDate(ev.lastSyncedAt)}`);
 }
 
+const STATUS_LABEL = { tba: 'date à fixer', upcoming: 'à venir', ongoing: 'en cours', past: 'terminé' };
+
+function countdown(ev) {
+  if (ev.status === 'ongoing') return h('span', { class: 'badge ok' }, 'C\'est ce soir !');
+  if (ev.daysLeft !== null && ev.daysLeft !== undefined) return h('span', { class: 'badge' }, `J-${ev.daysLeft}`);
+  return h('span', { class: 'badge' }, STATUS_LABEL[ev.status] || ev.status);
+}
+
+// Jauge : barre de remplissage si la capacité est renseignée
+function gauge(s) {
+  if (!s.capacity) return h('p', { class: 'muted' }, 'Jauge non renseignée (onglet Événements) : à vérifier auprès de la mairie.');
+  const pct = Math.min(100, s.fillRate);
+  return h('div', { class: 'gauge-wrap' },
+    h('div', { class: 'gauge', role: 'progressbar', 'aria-valuenow': String(s.tickets), 'aria-valuemin': '0', 'aria-valuemax': String(s.capacity) },
+      h('div', { class: `gauge-fill${s.fillRate >= 90 ? ' hot' : ''}`, style: `width:${pct}%` }),
+    ),
+    h('span', { class: 'muted' }, `${s.tickets} / ${s.capacity} places · ${s.fillRate} %`),
+  );
+}
+
+// Inscriptions par jour, en barres CSS (pas de lib, pas d'innerHTML)
+function dailyChart(daily) {
+  if (!daily.length) return null;
+  const last = daily.slice(-30);
+  const max = Math.max(...last.map((d) => d.tickets));
+  return h('div', {},
+    h('h3', {}, 'Inscriptions par jour'),
+    h('div', { class: 'bars' },
+      last.map((d) =>
+        h('div', { class: 'bar-col', title: `${d.day} : ${d.tickets} billet(s)` },
+          h('span', { class: 'bar-val' }, d.tickets),
+          h('div', { class: 'bar', style: `height:${Math.max(4, Math.round((d.tickets / max) * 80))}%` }),
+          h('span', { class: 'bar-day' }, d.day.slice(8, 10) + '/' + d.day.slice(5, 7)),
+        ),
+      ),
+    ),
+  );
+}
+
 async function loadDashboard() {
   const { events } = await api('GET', '/dashboard');
   const root = $('#tab-dashboard');
@@ -154,19 +194,25 @@ async function loadDashboard() {
       const ordersBtn = h('button', { class: 'secondary' }, 'Voir les commandes');
       ordersBtn.addEventListener('click', () => withButton(ordersBtn, () => renderOrders(ev.slug, ordersBox)));
 
-      return h('article', { class: 'card' },
+      return h('article', { class: `card${ev.featured ? ' featured' : ''}` },
         h('div', { class: 'row' },
+          ev.featured ? h('span', { class: 'badge ok' }, 'à la une sur le site') : null,
           h('h2', {}, ev.title),
+          countdown(ev),
           h('span', { class: `badge ${ev.published ? 'ok' : 'warn'}` }, ev.published ? 'publié' : 'brouillon'),
           syncBadge(ev),
         ),
-        h('p', { class: 'muted' }, `${fmtDate(ev.startsAt)} · ${ev.venue || 'lieu à définir'}`),
+        h('p', { class: 'muted' }, `${fmtDate(ev.startsAt)} · ${ev.venue || 'lieu à définir'}${ev.bookingOpen ? '' : ' · billetterie fermée sur le site'}`),
         h('div', { class: 'stats' },
-          h('div', {}, h('div', { class: 'big' }, s.tickets), h('div', { class: 'muted' }, 'personnes attendues')),
+          h('div', {}, h('div', { class: 'big' }, s.tickets), h('div', { class: 'muted' }, 'personnes inscrites')),
+          h('div', {}, h('div', { class: 'big' }, `+${s.last24h}`), h('div', { class: 'muted' }, 'dernières 24 h')),
+          h('div', {}, h('div', { class: 'big' }, `+${s.last7d}`), h('div', { class: 'muted' }, '7 derniers jours')),
           h('div', {}, h('div', { class: 'big' }, s.orders), h('div', { class: 'muted' }, 'commandes')),
           h('div', {}, h('div', { class: 'big' }, euros(s.revenueCents)), h('div', { class: 'muted' }, 'billetterie')),
           h('div', {}, h('div', { class: 'big' }, s.invalidTickets), h('div', { class: 'muted' }, 'remboursés / annulés')),
         ),
+        gauge(s),
+        dailyChart(s.daily),
         s.byTier.length
           ? h('table', {},
               h('tr', {}, h('th', {}, 'Tarif'), h('th', {}, 'Billets'), h('th', {}, 'Montant')),
@@ -235,7 +281,12 @@ function fillEventForm(ev) {
   f.title.value = ev?.title ?? '';
   f.description.value = ev?.description ?? '';
   f.startsAt.value = toLocalInput(ev?.startsAt);
+  f.endsAt.value = toLocalInput(ev?.endsAt);
+  f.doorsAt.value = toLocalInput(ev?.doorsAt);
   f.venue.value = ev?.venue ?? '';
+  f.address.value = ev?.address ?? '';
+  f.price.value = ev?.priceCents !== null && ev?.priceCents !== undefined ? (ev.priceCents / 100).toFixed(2) : '';
+  f.capacity.value = ev?.capacity ?? '';
   f.haFormSlug.value = ev?.haFormSlug ?? '';
   f.published.checked = Boolean(ev?.published);
   $('#event-form-title').textContent = ev ? `Modifier : ${ev.title}` : 'Nouvel événement';
@@ -280,8 +331,13 @@ $('#event-form').addEventListener('submit', (e) => {
   const body = {
     title: f.title.value.trim(),
     description: f.description.value.trim() || null,
-    startsAt: f.startsAt.value ? new Date(f.startsAt.value).toISOString() : null,
+    startsAt: localToIso(f.startsAt.value),
+    endsAt: localToIso(f.endsAt.value),
+    doorsAt: localToIso(f.doorsAt.value),
     venue: f.venue.value.trim() || null,
+    address: f.address.value.trim() || null,
+    priceCents: f.price.value === '' ? null : Math.round(Number(f.price.value.replace(',', '.')) * 100),
+    capacity: f.capacity.value === '' ? null : Number(f.capacity.value),
     haFormSlug: f.haFormSlug.value.trim() || null,
     published: f.published.checked,
   };
