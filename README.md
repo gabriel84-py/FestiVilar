@@ -171,10 +171,10 @@ CREATE TABLE events (
   slug            TEXT UNIQUE NOT NULL,      -- ex. "concert-teasing-2027"
   title           TEXT NOT NULL,
   description     TEXT,
-  starts_at       TEXT NOT NULL,             -- ISO 8601
+  starts_at       TEXT,                      -- ISO 8601, NULL = pas encore fixée
   venue           TEXT,
   ha_form_type    TEXT NOT NULL DEFAULT 'Event',
-  ha_form_slug    TEXT NOT NULL,             -- slug du formulaire HelloAsso
+  ha_form_slug    TEXT,                      -- slug du formulaire HelloAsso (NULL = pas encore lié)
   published       INTEGER NOT NULL DEFAULT 0,
   created_at      TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at      TEXT NOT NULL DEFAULT (datetime('now'))

@@ -8,6 +8,7 @@ const schema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   FRONT_DIR: z.string().default('./front'),
+  DATABASE_PATH: z.string().default('./data/festivilar.db'),
 });
 
 export function loadConfig(env = process.env) {
@@ -25,5 +26,6 @@ export function loadConfig(env = process.env) {
     port: c.PORT,
     logLevel: c.LOG_LEVEL,
     frontDir: path.resolve(c.FRONT_DIR),
+    databasePath: c.DATABASE_PATH === ':memory:' ? ':memory:' : path.resolve(c.DATABASE_PATH),
   });
 }

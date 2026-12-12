@@ -7,6 +7,8 @@ import pino from 'pino';
 import request from 'supertest';
 import { loadConfig } from '../src/config.js';
 import { createApp } from '../src/app.js';
+import { openDb } from '../src/db/index.js';
+import { migrate } from '../src/db/migrate.js';
 
 let frontDir;
 let app;
@@ -21,8 +23,10 @@ before(() => {
   fs.writeFileSync(path.join(frontDir, 'assets', 'style.css'), 'body{}');
   fs.writeFileSync(path.join(frontDir, 'secret.txt'), 'ne doit pas fuiter');
 
-  const config = loadConfig({ NODE_ENV: 'test', FRONT_DIR: frontDir });
-  app = createApp({ config, logger: pino({ level: 'silent' }) });
+  const config = loadConfig({ NODE_ENV: 'test', FRONT_DIR: frontDir, DATABASE_PATH: ':memory:' });
+  const db = openDb(config.databasePath);
+  migrate(db);
+  app = createApp({ config, logger: pino({ level: 'silent' }), db });
 });
 
 after(() => fs.rmSync(frontDir, { recursive: true, force: true }));
@@ -65,6 +69,7 @@ test('GET /api/health', async () => {
   const res = await request(app).get('/api/health');
   assert.equal(res.status, 200);
   assert.equal(res.body.status, 'ok');
+  assert.equal(res.body.database, 'ok');
 });
 
 test('route /api inconnue -> 404 JSON', async () => {

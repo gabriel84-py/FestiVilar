@@ -5,7 +5,7 @@ import { apiRouter } from './routes/api.js';
 import { pagesRouter, pageNotFound } from './routes/pages.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
-export function createApp({ config, logger }) {
+export function createApp({ config, logger, db }) {
   const app = express();
 
   app.disable('x-powered-by');
@@ -35,7 +35,7 @@ export function createApp({ config, logger }) {
 
   app.use(express.json({ limit: '100kb' }));
 
-  app.use('/api', apiRouter());
+  app.use('/api', apiRouter({ db }));
   app.use(pagesRouter(config));
   app.use(pageNotFound(config));
 
