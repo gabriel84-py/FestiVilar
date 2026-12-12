@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>FestiVilar · Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <!-- Connexion -->
+  <main id="login-view" class="center" hidden>
+    <form id="login-form" class="card narrow">
+      <h1>FestiVilar · Admin</h1>
+      <label>Identifiant <input name="username" autocomplete="username" required></label>
+      <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Se connecter</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </main>
+
+  <!-- Application -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <strong>FestiVilar · Admin</strong>
+      <nav>
+        <button data-tab="dashboard" class="tab active">Tableau de bord</button>
+        <button data-tab="events" class="tab">Événements</button>
+        <button data-tab="content" class="tab">Contenu</button>
+        <button data-tab="webhooks" class="tab">Webhooks</button>
+      </nav>
+      <span id="whoami" class="muted"></span>
+      <button id="logout" class="secondary">Déconnexion</button>
+    </header>
+    <p id="flash" class="flash" role="status" hidden></p>
+
+    <main>
+      <section id="tab-dashboard" class="tab-panel"></section>
+
+      <section id="tab-events" class="tab-panel" hidden>
+        <div class="grid2">
+          <div>
+            <h2>Événements</h2>
+            <ul id="event-list" class="list"></ul>
+            <button id="event-new" class="secondary">+ Nouvel événement</button>
+          </div>
+          <div>
+            <form id="event-form" class="card" hidden>
+              <h2 id="event-form-title">Événement</h2>
+              <label>Slug (URL) <input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="winter-party"></label>
+              <label>Titre <input name="title" required maxlength="200"></label>
+              <label>Description <textarea name="description" rows="4" maxlength="5000"></textarea></label>
+              <div class="grid3">
+                <label>Ouverture des portes <input name="doorsAt" type="datetime-local"></label>
+                <label>Début <input name="startsAt" type="datetime-local"></label>
+                <label>Fin <input name="endsAt" type="datetime-local"></label>
+              </div>
+              <label>Lieu <input name="venue" maxlength="300" placeholder="Salle des fêtes Eugène Lacroix"></label>
+              <label>Adresse <input name="address" maxlength="300" placeholder="10 avenue Jean Moulin, 30390 Aramon"></label>
+              <div class="grid3">
+                <label>Tarif (€) <input name="price" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="3"></label>
+                <label>Jauge de la salle <input name="capacity" type="number" min="1" max="100000" placeholder="à vérifier mairie">
+                  <small class="muted">Sert au taux de remplissage. La vraie limite se règle dans HelloAsso.</small>
+                </label>
+              </div>
+              <label>Slug du formulaire HelloAsso
+                <input name="haFormSlug" pattern="[a-z0-9\-]+" placeholder="mdl-s-winter-party">
+                <small class="muted">La fin de l'URL : helloasso.com/associations/&lt;asso&gt;/evenements/<b>&lt;ce-slug&gt;</b></small>
+              </label>
+              <label class="inline"><input name="published" type="checkbox"> Publié sur le site</label>
+              <div class="row">
+                <button type="submit">Enregistrer</button>
+                <button type="button" id="event-delete" class="danger">Supprimer</button>
+                <button type="button" id="event-purge" class="danger">Purge RGPD</button>
+              </div>
+              <div id="artists-block">
+                <h3>Artistes</h3>
+                <ul id="artist-list" class="list"></ul>
+                <div class="row">
+                  <input id="artist-name" placeholder="Nom de l'artiste" maxlength="200">
+                  <input id="artist-image" placeholder="https://... ou /assets/..." maxlength="500">
+                  <button type="button" id="artist-add" class="secondary">Ajouter</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-content" class="tab-panel" hidden>
+        <h2>Contenu des pages</h2>
+        <div class="row">
+          <label class="inline">Page
+            <select id="content-page">
+              <option value="home">/home</option>
+              <option value="about">/about</option>
+            </select>
+          </label>
+        </div>
+        <div id="content-blocks"></div>
+        <form id="content-add" class="row">
+          <input name="key" placeholder="nouvelle_cle" pattern="[a-z0-9_]{1,50}" required>
+          <button type="submit" class="secondary">+ Ajouter un bloc</button>
+        </form>
+      </section>
+
+      <section id="tab-webhooks" class="tab-panel" hidden>
+        <h2>Derniers webhooks HelloAsso</h2>
+        <table id="webhook-table"></table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

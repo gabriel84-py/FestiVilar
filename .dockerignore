@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+.vscode
+.venv
+node_modules
+data
+front
+tests
+coverage
+*.log
+.env
+.env.*
+Dockerfile
+docker-compose*.yml
+Caddyfile
+README.md
