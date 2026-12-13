@@ -208,3 +208,11 @@ test('crédits photo : définis sur l’accueil, rendus en liens Instagram sur l
     const bad = await agent.put('/admin/api/site/home').send({ values: { photo_credits: [{ handle: 'javascript:alert(1)' }] } });
     assert.equal(bad.status, 400);
   }));
+
+test('photo remplacée : les variantes srcset de l’origine sont retirées', async () => {
+  const { renderPage } = await import('../src/lib/render.js');
+  const html = '<head></head><img src="/assets/img/groupe-scene-bleu.webp" srcset="/assets/img/groupe-scene-bleu-960.webp 960w, /assets/img/groupe-scene-bleu.webp 2048w" sizes="50vw" alt="">';
+  const out = renderPage(html, 'home', { programme_photo: '/media/x.webp' });
+  assert.equal(out, '<head></head><img src="/media/x.webp" sizes="50vw" alt="">');
+  assert.equal(renderPage(html, 'home', {}), html);
+});
