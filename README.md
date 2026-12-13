@@ -437,6 +437,7 @@ Voir `.env.example`. Les valeurs sont validées au démarrage : si l'une est inv
 |---|---|---|
 | `NODE_ENV` | `development` | `production` active cookies `Secure`, HSTS, `trust proxy` |
 | `PORT` | `3000` | |
+| `HOST` | toutes les interfaces | `127.0.0.1` derrière un reverse proxy (nginx) |
 | `PUBLIC_URL` | `http://localhost:3000` | origine du site (anti-CSRF). **À mettre en `https://` en prod** |
 | `DOMAIN` | | domaine pour Caddy (`festivilar.fr`) |
 | `FRONT_DIR` | `./front` | dossier du front |

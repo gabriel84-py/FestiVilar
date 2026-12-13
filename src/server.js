@@ -35,8 +35,8 @@ const stopScheduler = startScheduler({
   logger,
 });
 
-const server = app.listen(config.port, () => {
-  logger.info(`FestiVilar back démarré sur http://localhost:${config.port} (${config.env})`);
+const server = app.listen(config.port, config.host, () => {
+  logger.info(`FestiVilar back démarré sur http://${config.host ?? 'localhost'}:${config.port} (${config.env})`);
 });
 
 // Arrêt propre (docker stop, Ctrl+C)
