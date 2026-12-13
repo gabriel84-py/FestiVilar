@@ -98,6 +98,9 @@ header a,header button {white-space:nowrap}
   .hero-insta:hover {background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(-2px)}
   .hero-insta:hover b {color:var(--sky)}
 }
+.infos-photo {margin:clamp(32px,4vw,64px) 0 0;max-width:440px}
+.infos-photo img {display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 70%}
+.infos-photo figcaption {margin-top:12px;font:700 clamp(16px,1.2vw,22px)/1.2 var(--label);text-transform:uppercase;letter-spacing:.03em}
 .tagline {font:700 clamp(24px,2.4vw,46px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.02em;color:var(--sun);max-width:none;margin:0}
 .booking h1 {font-size:17vw;margin-bottom:4vw}
 .form a {text-decoration:underline;text-underline-offset:4px}
@@ -144,6 +147,8 @@ small {display:block;max-width:72ch;margin-top:3rem}
 .ticket.alt {background:var(--paper);color:var(--ink)}
 @media(max-width:900px){
   .insta {display:none}
+  .infos-photo {max-width:none}
+  .infos-photo img {aspect-ratio:4/3}
   .hero-insta {margin-top:calc(clamp(28px,5svh,56px) + 3vw)}
   .team {grid-template-columns:1fr 1fr}
   .team li.all {grid-column:auto}
