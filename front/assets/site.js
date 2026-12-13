@@ -163,24 +163,33 @@ async function featured() {
 }
 
 // ---------- Vidéo du hero (accueil) ----------
-// Partout, téléphone compris : version verticale légère (≈2,5 Mo) en portrait, 720p en paysage.
-// On garde la photo si : « réduire les animations », économie de données, connexion lente,
-// lecture automatique bloquée (mode économie d'énergie), ou vidéo qui ne démarre pas en 8 s.
+// Partout, téléphone compris : MP4 vertical léger (≈2,5 Mo) en portrait, 720p en paysage.
+// La photo reste affichée tant que la vidéo n'est pas prête, puis la vidéo apparaît en fondu
+// (même si le réseau est lent : pas de délai qui abandonne).
+// On garde seulement la photo si : « réduire les animations », économie de données, 2G,
+// ou lecture automatique refusée (mode économie d'énergie de l'iPhone).
 function heroVideo() {
   const video = document.querySelector('[data-hero-video]')
   if (!video) return
   const c = navigator.connection
-  const slow = c && (c.saveData || /2g$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 1))
+  const slow = c && (c.saveData || /2g$/.test(c.effectiveType || ''))
   if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return video.remove()
   video.querySelectorAll('source[data-src]').forEach(s => {
     if (s.dataset.media && !matchMedia(s.dataset.media).matches) return s.remove()
     s.src = s.dataset.src
   })
   if (!video.querySelector('source[src]')) return video.remove()
-  const giveUp = setTimeout(() => video.remove(), 8000)
-  video.addEventListener('playing', () => { clearTimeout(giveUp); video.classList.add('on') }, { once: true })
+  video.preload = 'auto'
+  const show = () => video.classList.add('on')
+  video.addEventListener('playing', show, { once: true })
   video.load()
-  video.play().catch(() => { clearTimeout(giveUp); video.remove() })
+  const start = () => video.play().catch(err => {
+    // Lecture refusée (économie d'énergie) : on garde la photo
+    if (err && err.name === 'NotAllowedError') video.remove()
+  })
+  start()
+  // Safari peut mettre la lecture en pause tant que les données ne sont pas là : on relance
+  video.addEventListener('canplay', () => { if (video.paused) start() }, { once: true })
 }
 
 // ---------- Démarrage ----------
