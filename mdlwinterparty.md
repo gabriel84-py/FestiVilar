@@ -160,7 +160,9 @@ Tout est dans le dossier `winterparty/` de l'équipe com'.
 
 ### Identité visuelle
 
+- **Symbole du FestiVilar : le mur d'enceintes géantes de *Sirāt*.** C'est l'identité du FV, sur les affiches comme sur le site (image d'ouverture de festivilar.fr).
 - Inspiration : affiches du film Sirāt (Oliver Laxe) et Mad Max ; poussière, grain, typographie géante.
+- Sites web qu'on aime, pour le **niveau de finition** (on garde nos typos et notre mood) : [wildeweide.nl](https://wildeweide.nl) (objets détourés qui flottent, ton ludique, bouton billet toujours visible) et [paradigmfestival.com](https://www.paradigmfestival.com) (line-up en typo géante, grain, hero vidéo, un seul bouton Tickets). Détails et pistes pour le front : README, section « Direction artistique (front) ».
 - Polices titres : Druk Condensed Super, Druk Wide Bold (versions Trial : pas d'accents ni de symbole €). **[À VÉRIFIER] licence avant diffusion** ; alternative gratuite : Big Shoulders Display Bold.
 - Polices infos : Saira Extra Condensed Bold ; texte courant : Futura Medium.
 - Logo : uniquement le logo FestiVilar (couleur, crème ou noir selon le fond).
