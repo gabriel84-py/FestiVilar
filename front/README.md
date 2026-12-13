@@ -15,8 +15,8 @@ Le JS commun est `assets/site.js`.
 **Médias** (`assets/`) :
 - `logo.svg` : le logo « égaliseur solaire » (les rayons du soleil sont des barres d'égaliseur autour d'un haut-parleur). `favicon.svg` est sa version onglet, sur une pastille encre lisible en mode clair comme en sombre.
 - `img/hero-concert.webp` (ordinateur) et `img/hero-concert-mobile.webp` (mobile) : les photos d'ouverture du FV1.
-- `img/hero-concert.webm` / `.mp4` : boucle vidéo de 10 s, muette, d'environ 3 Mo. Elle n'est chargée que sur grand écran, sans « réduire les animations » ni « économie de données ». Sinon, c'est la photo qui s'affiche.
-- `img/fv1-*.webp`, `final-sur-scene.webp`, `foule-crepuscule.webp` : les photos des galeries et des bandeaux.
+- Vidéo du hero en boucle muette, décorative, sans commandes visibles. En portrait, MP4 mobile en priorité (~2,6 Mo). En paysage, WebM en priorité (~4,9 Mo). La photo reste visible en cas de réduction des animations, d’économie de données, de réseau 2G ou de refus de lecture automatique.
+- `img/fv1-*.webp`, `final-sur-scene.webp`, `nuit-*.webp` : les photos des galeries et des bandeaux.
 - Toutes les images sont en WebP, **sans métadonnées** (ni EXIF ni GPS).
 
 **Page À propos** : les blocs `title`, `tagline`, `story` (version courte), `story_long` et `history` (dans le dépliant « Le projet en détail »), `organisation` et `contact` s'éditent dans l'admin. Les chiffres clés et l'équipe sont écrits en dur dans `about.html`. Les textes s'éditent dans l'admin du back (`/admin/` → Contenu) : chaque clé remplit l'élément `data-block="<clé>"`. Le contrat complet est dans le README du back, section « Contrat front / back ».

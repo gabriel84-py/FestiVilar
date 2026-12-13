@@ -3,7 +3,7 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 
-const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' }
+const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', webp: 'image/webp', mp4: 'video/mp4', webm: 'video/webm', woff2: 'font/woff2' }
 const widget = 'https://www.helloasso.com/associations/maison-des-lyceens-du-lycee-jean-vilar/evenements/mdl-s-winter-party'
 const api = {
   '/api/content/home': { page: 'home', blocks: [] },
@@ -24,7 +24,7 @@ createServer(async ({ url }, res) => {
   if (path === '/') return res.writeHead(302, { Location: '/home' }).end()
   if (api[path]) return res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(api[path]))
   const file = pages[path] || path
-  if (/^(\/[\w-]+\.html|\/assets\/[\w.-]+)$/.test(file)) {
+  if (/^(\/[\w-]+\.html|\/assets\/(?:img\/)?[\w-][\w.-]*)$/.test(file)) {
     try {
       const body = await readFile(new URL('.' + file, import.meta.url))
       return res.writeHead(200, { 'Content-Type': types[file.split('.').pop()] || 'text/plain' }).end(body)

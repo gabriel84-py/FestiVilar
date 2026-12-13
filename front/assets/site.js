@@ -19,6 +19,38 @@ document.addEventListener('keydown', e => {
   }
 })
 
+// Conserver le fonctionnement natif au clavier et sans animation.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+for (const details of document.querySelectorAll('details')) {
+  const summary = details.querySelector('summary')
+  let animation
+  let expanded = details.open
+  summary.addEventListener('click', e => {
+    if (reducedMotion.matches || !details.animate) return
+    e.preventDefault()
+    const from = details.offsetHeight
+    expanded = animation ? !expanded : !details.open
+    animation?.cancel()
+    details.open = expanded
+    const to = details.offsetHeight
+    details.open = true
+    details.classList.toggle('closing', !expanded)
+    animation = details.animate({ height: [from + 'px', to + 'px'] }, {
+      duration: Math.min(480, 200 + Math.abs(to - from) * 0.25),
+      easing: 'cubic-bezier(.22, 1, .36, 1)'
+    })
+    animation.onfinish = () => {
+      animation = null
+      details.open = expanded
+      details.classList.remove('closing')
+      if (!expanded) return
+      const { top, bottom } = details.getBoundingClientRect()
+      const distance = Math.min(top - 20, bottom - innerHeight + 20)
+      if (distance > 0) window.scrollBy({ top: distance, behavior: 'smooth' })
+    }
+  })
+}
+
 // ---------- Utilitaires ----------
 async function get(path) {
   const response = await fetch('/api/' + path, { signal: AbortSignal.timeout(8000) })
@@ -67,9 +99,11 @@ const WIDGET = /^https:\/\/www\.helloasso(-sandbox)?\.com\/associations\/[\w-]+\
 // ---------- Contenu éditable (admin → /api/content/:page) ----------
 async function content(name) {
   const { blocks } = await get('content/' + name)
-  for (const { key, value } of blocks) fill('[data-block="' + key + '"]', value)
+  for (const { key, value } of blocks) {
+    if (typeof value === 'string') fill('[data-block="' + CSS.escape(key) + '"]', value.replace(/\s*[↗↑→]\s*$/, ''))
+  }
   const title = document.querySelector('h1')
-  if (title && title.textContent.length > 10) title.classList.add('long')
+  if (title && title.textContent.length > 24) title.classList.add('long')
   const instagram = blocks.find(b => b.key === 'instagram' || b.key === 'contact')
   const handle = instagram && /@([\w.]{1,30})/.exec(instagram.value)
   if (handle) document.querySelectorAll('[data-instagram]').forEach(a => { a.href = 'https://www.instagram.com/' + handle[1] + '/' })
@@ -81,12 +115,20 @@ function event(ev) {
   fill('[data-venue]', ev.venue)
   fill('[data-address]', ev.address)
   fill('[data-place]', [ev.venue, city(ev.address)].filter(Boolean).join(', '))
-  if (Number.isInteger(ev.priceCents)) fill('[data-price]', ev.priceCents ? euros(ev.priceCents) + " l'entrée" : 'Entrée gratuite')
+  if (Number.isInteger(ev.priceCents)) {
+    const price = ev.priceCents ? euros(ev.priceCents) : 'Entrée gratuite'
+    fill('[data-price]', ev.priceCents ? price + " l'entrée" : price)
+    const cta = document.querySelector('.title .cta')
+    if (cta && ev.bookingOpen) cta.textContent = cta.textContent.replace(/ · [\d\s,]+€$/, ' · ' + price)
+  }
   if (ev.venue || ev.address) {
     const query = encodeURIComponent([ev.venue, ev.address].filter(Boolean).join(', '))
     document.querySelectorAll('[data-map]').forEach(a => { a.href = 'https://www.google.com/maps/search/?api=1&query=' + query })
   }
-  if (valid(ev.startsAt)) {
+  if (ev.status === 'tba') {
+    fill('[data-date], [data-date-long]', 'Date à venir')
+    fill('[data-hours]', 'Horaires à venir')
+  } else if (valid(ev.startsAt)) {
     fill('[data-date]', day(ev.startsAt) + ' · ' + hour(ev.startsAt))
     fill('[data-date-long]', day(ev.startsAt))
     fill('[data-hours]', hour(ev.startsAt) + (valid(ev.endsAt) ? ' - ' + hour(ev.endsAt) : ''))
@@ -97,13 +139,21 @@ function event(ev) {
 function countdown(ev) {
   if (ev.status === 'ongoing') return show('[data-countdown]', "C'est ce soir !")
   if (ev.status !== 'upcoming' || !valid(ev.startsAt)) return show('[data-countdown]', '')
-  const days = Math.ceil((Date.parse(ev.startsAt) - Date.now()) / 864e5)
-  show('[data-countdown]', days <= 1 ? "C'est demain !" : 'Plus que ' + days + ' jours')
+  // Comparer les jours à Paris, même lors des changements d'heure.
+  const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ })
+  const dayNumber = date => Date.parse(paris.format(date)) / 864e5
+  const days = dayNumber(new Date(ev.startsAt)) - dayNumber(new Date())
+  if (days <= 0) return show('[data-countdown]', 'C’est aujourd’hui !')
+  show('[data-countdown]', days === 1 ? "C'est demain !" : 'Plus que ' + days + ' jours')
 }
 
 function artists(list) {
   const ul = document.querySelector('[data-artists]')
   if (!ul) return
+  if (list?.length) {
+    const intro = document.querySelector('[data-block=lineup_intro]')
+    intro.textContent = intro.textContent.replace(/ (Les noms des groupes arrivent|Line-up complet) bientôt\.$/, '')
+  }
   ul.replaceChildren(...(list || []).map(a => {
     const li = document.createElement('li')
     li.textContent = a.name
@@ -111,55 +161,63 @@ function artists(list) {
   }))
 }
 
-// Billetterie fermée : les boutons restent mais ne promettent plus de place
-function closed() {
-  document.querySelectorAll('[data-cta]').forEach(a => { a.textContent = 'Billetterie fermée' })
-}
-
 // ---------- Widget HelloAsso (/reservation) ----------
 const form = document.querySelector('.form')
 
+function unavailable(title, message) {
+  form?.removeAttribute('aria-busy')
+  fill('[data-cta]', title)
+  fill('.form h2', title)
+  fill('.form p', message)
+}
+
 function booking(ev) {
-  const url = ev && ev.bookingOpen && ev.helloasso && ev.helloasso.widgetUrl
+  if (ev?.status === 'past') return unavailable('Billetterie fermée', 'La soirée est terminée. Merci à toutes et à tous !')
+  if (!ev) return unavailable('Billetterie à venir', 'Aucune soirée annoncée pour le moment.')
+  if (ev.status === 'tba' && !ev.bookingOpen) return unavailable('Billetterie à venir', 'La date et l’ouverture des réservations seront annoncées ici.')
+  if (!ev.bookingOpen) return unavailable('Billetterie fermée', 'Les réservations ne sont pas ouvertes pour cette soirée.')
+  const url = ev.helloasso?.widgetUrl
   if (typeof url !== 'string' || !WIDGET.test(url)) {
-    fill('.form h2', ev && ev.status === 'past' ? 'Billetterie fermée' : 'Billetterie bientôt disponible')
-    fill('.form p', ev && ev.status === 'past' ? 'La soirée est passée, merci à toutes et à tous ! Rendez-vous au FestiVilar.' : 'Le formulaire de réservation arrive très vite. Suis @festi.vilar pour ne pas le rater.')
-    return
+    return unavailable('Billetterie indisponible', 'Le formulaire est indisponible. Réessaie dans quelques instants.')
   }
+  if (!form) return
   const link = document.createElement('a')
   link.href = url.replace(/\/widget$/, '')
   link.target = '_blank'
   link.rel = 'noopener noreferrer'
-  link.textContent = 'Le formulaire ne s’affiche pas ? Ouvrir la billetterie sur HelloAsso ↗'
+  link.textContent = 'Ouvrir sur HelloAsso'
   const frame = document.createElement('iframe')
   frame.id = 'haWidget'
   frame.title = 'Réservation de places sur HelloAsso'
   frame.src = url
   frame.setAttribute('allow', "payment 'self' https://paymenthub.helloassopay.com https://helloasso.com")
   frame.setAttribute('allowtransparency', 'true')
-  form.querySelector('h2').textContent = 'Réserve ta place'
+  const heading = form.querySelector('h2')
+  const timer = setTimeout(() => { heading.textContent = 'Le chargement prend du temps…' }, 8000)
+  frame.onload = () => {
+    clearTimeout(timer)
+    heading.textContent = 'Réserve ta place'
+  }
   form.querySelector('p').replaceChildren(link)
-  form.querySelector('small').before(frame)
 
   // Hauteur automatique envoyée par le widget (remplace le onload inline fourni par HelloAsso, bloqué par la CSP)
   window.addEventListener('message', e => {
     if (e.source !== frame.contentWindow || !HELLOASSO.test(e.origin)) return
-    const height = Number(e.data && e.data.height)
-    if (Number.isFinite(height) && height > 200 && height < 10000) frame.style.height = height + 'px'
+    const height = Number(e.data?.height)
+    if (Number.isFinite(height) && height > 200 && height < 10000) frame.style.height = Math.ceil(height) + 'px'
   })
+  form.querySelector('small').before(frame)
+  form.removeAttribute('aria-busy')
 }
 
 async function featured() {
   const { event: ev } = await get('featured')
-  if (!ev) {
-    if (form) booking(null)
-    return
-  }
-  event(ev)
+  if (ev && page !== 'about') event(ev)
+  if (!ev && form) document.querySelector('.booking').querySelectorAll('h2, p').forEach(node => { node.hidden = true })
+  booking(ev)
+  if (page !== 'home' || !ev) return
   countdown(ev)
   artists(ev.artists)
-  if (!ev.bookingOpen) closed()
-  if (form) booking(ev)
 }
 
 // ---------- Vidéo du hero (accueil) ----------
@@ -173,23 +231,30 @@ function heroVideo() {
   if (!video) return
   const c = navigator.connection
   const slow = c && (c.saveData || /2g$/.test(c.effectiveType || ''))
-  if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return video.remove()
+  if (slow || reducedMotion.matches) return video.remove()
   video.querySelectorAll('source[data-src]').forEach(s => {
     if (s.dataset.media && !matchMedia(s.dataset.media).matches) return s.remove()
     s.src = s.dataset.src
   })
   if (!video.querySelector('source[src]')) return video.remove()
-  video.preload = 'auto'
-  const show = () => video.classList.add('on')
-  video.addEventListener('playing', show, { once: true })
-  video.load()
+  video.addEventListener('playing', () => video.classList.add('on'), { once: true })
   const start = () => video.play().catch(err => {
     // Lecture refusée (économie d'énergie) : on garde la photo
-    if (err && err.name === 'NotAllowedError') video.remove()
+    if (err.name === 'NotAllowedError') { observer.disconnect(); video.remove() }
   })
-  start()
+  let visible = false
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (!visible) return video.pause()
+    if (video.preload === 'none') {
+      video.preload = 'auto'
+      video.load()
+    }
+    start()
+  })
+  observer.observe(video)
   // Safari peut mettre la lecture en pause tant que les données ne sont pas là : on relance
-  video.addEventListener('canplay', () => { if (video.paused) start() }, { once: true })
+  video.addEventListener('canplay', () => { if (visible && video.paused) start() }, { once: true })
 }
 
 // ---------- Démarrage ----------
@@ -197,15 +262,20 @@ function heroVideo() {
 async function start() {
   heroVideo()
   if (page === 'home' || page === 'about') await content(page).catch(console.warn)
-  if (page !== 'home' && page !== 'reservation') return
+  const story = document.querySelector('[data-block=story_long]')
+  if (story) {
+    story.replaceChildren(...story.textContent.trim().split(/\n\s*\n/).map(text => {
+      const paragraph = document.createElement('p')
+      paragraph.textContent = text
+      return paragraph
+    }))
+  }
+  if (page === '404') return
   try {
     await featured()
   } catch (error) {
     console.warn(error)
-    if (form) {
-      fill('.form h2', 'Billetterie indisponible')
-      fill('.form p', 'Impossible de charger la billetterie. Réessaie dans quelques instants.')
-    }
+    unavailable('Billetterie indisponible', 'Impossible de charger la billetterie. Réessaie dans quelques instants.')
   }
 }
 start()
