@@ -36,11 +36,14 @@ const CONTENT = [
   { page: 'home', key: 'on_site', value: 'Buvette et restauration sur place. Soirée ouverte à tous.', position: 7 },
   { page: 'home', key: 'return_reminder', value: 'La soirée finit à minuit : pense à ton retour avant de venir (covoiturage, parents...).', position: 8 },
   { page: 'home', key: 'instagram', value: '@festi.vilar', position: 9 },
-  // /about
+  // /about : chaque clé remplit data-block="<clé>" de about.html (l'équipe est en dur dans le HTML)
   { page: 'about', key: 'title', value: 'À propos du FestiVilar', position: 0 },
-  { page: 'about', key: 'story', value: "Le FestiVilar est le festival porté par les lycéens. La MDL's Winter Party le fait vivre entre deux éditions : une soirée conviviale où les groupes lycéens jouent devant leurs amis, leurs familles et le public local.", position: 1 },
-  { page: 'about', key: 'organisation', value: 'Organisé par la Maison des Lycéens (MDL) du lycée Jean Vilar, sous la bannière FestiVilar, avec les lycées Théodore Aubanel et Jean Vilar.', position: 2 },
-  { page: 'about', key: 'contact', value: 'Instagram : @festi.vilar', position: 3 },
+  { page: 'about', key: 'tagline', value: 'Le festival des lycéens, fait par des lycéens.', position: 1 },
+  { page: 'about', key: 'story', value: "Le FestiVilar est un vrai festival imaginé, financé et monté par des lycéens. Pour sa première édition, le 30 mai 2026 au lycée Jean Vilar, plus de 500 spectateurs ont découvert une vingtaine de groupes et d'artistes sur une grande scène, avec des ingés son professionnels, des danseurs et un village associatif. Notre ambition : offrir aux jeunes talents une scène à leur mesure, et à tous une belle soirée.", position: 2 },
+  { page: 'about', key: 'story_long', value: "Le FestiVilar, c'est un vrai festival imaginé, financé et monté par des élèves. Sa première édition a eu lieu le 30 mai 2026 sur le plateau sportif du lycée Jean Vilar, à Villeneuve-lès-Avignon.\n\nCe soir-là, plus de 500 spectateurs étaient au rendez-vous. Sur une grande scène, avec des ingénieurs du son professionnels, une vingtaine de groupes et d'artistes se sont succédé : des concerts, des danseurs, et tout autour un village associatif avec Amnesty International, AIDES et d'autres associations engagées. Plus de 20 000 € ont été investis pour que la soirée soit à la hauteur de ceux qui la font vivre.\n\nNotre ambition est simple : offrir aux jeunes talents une vraie scène, dans des conditions professionnelles, devant leurs amis, leurs familles et tous ceux qui ont envie de les découvrir. Un festival ouvert à tous, organisé avec exigence, où l'on vient pour la musique et pour passer une belle soirée ensemble.\n\nEn attendant la deuxième édition, la MDL's Winter Party du 20 février 2027 fait vivre le FestiVilar en plein hiver.", position: 3 },
+  { page: 'about', key: 'history', value: "Avant le FestiVilar, il y avait le VMP : une scène que la MDL du lycée Jean Vilar ouvrait chaque année à ses musiciens. Dix éditions plus tard, on a eu envie d'aller plus loin : inviter les autres lycées, monter une vraie scène et en faire un festival.", position: 4 },
+  { page: 'about', key: 'organisation', value: "Le FestiVilar est porté par les Maisons des Lycéens (MDL) de trois lycées : Jean Vilar à Villeneuve-lès-Avignon, Théodore Aubanel et Frédéric Mistral à Avignon. Chaque MDL est une association loi 1901 gérée par des élèves. La MDL de Jean Vilar pilote le projet et en assure l'essentiel de l'organisation.", position: 5 },
+  { page: 'about', key: 'contact', value: "Une question, une envie de jouer ou de nous rejoindre comme bénévole ? Écris-nous sur Instagram : @festi.vilar", position: 6 },
 ];
 
 export function seed(db, { logger } = {}) {
