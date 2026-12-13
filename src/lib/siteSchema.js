@@ -11,12 +11,12 @@ import { z } from 'zod';
 //  - seo_title / seo_description : <title> et <meta name="description">.
 
 const GALLERY_DEFAULT = [
-  { src: '/assets/img/foule-nuit-bleue.webp', w: 1600, h: 1067, size: 'band', alt: 'La foule, mains levées, devant la scène baignée de lumière bleue' },
+  { src: '/assets/img/nuit-lumieres-violettes.webp', w: 2560, h: 1444, size: 'band', alt: 'Explosion de lumières violettes au-dessus de la foule, la nuit' },
   { src: '/assets/img/dj-lasers.webp', w: 1100, h: 1650, size: 'big', alt: 'Un DJ sous une étoile de lasers verts et rouges' },
   { src: '/assets/img/foule-danse-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Le public qui danse dans la lumière dorée du coucher de soleil' },
   { src: '/assets/img/groupe-faisceaux-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Un groupe sur scène au coucher du soleil, dans des faisceaux de lumière dorée' },
   { src: '/assets/img/fille-portrait-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Une festivalière rayonnante dans la lumière du soir' },
-  { src: '/assets/img/foule-mains-vertes.webp', w: 1600, h: 1067, size: 'normal', alt: "La foule, mains en l'air, sous les lumières vertes de la scène, la nuit" },
+  { src: '/assets/img/foule-cornes-bleu.webp', w: 1100, h: 1650, size: 'normal', alt: 'La foule fait les cornes devant la scène, sous les lumières bleues de la nuit' },
 ];
 
 const ABOUT_GALLERY_DEFAULT = [
