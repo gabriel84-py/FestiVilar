@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MDL's Winter Party by FestiVilar : les groupes lycéens d'Aubanel et de Jean Vilar en concert, samedi 20 février 2027 à Aramon. Entrée 3 €, réserve ta place.">
   <title>MDL's Winter Party by FestiVilar | 20 février 2027, Aramon</title>
-  <link rel="icon" href="/assets/sun.svg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#19120e">
   <link rel="preload" href="/assets/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/img/hero-concert.webp" media="(min-width: 741px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/hero-concert-mobile.webp" media="(max-width: 740px)" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
   <script type="module" src="/assets/site.js"></script>
 </head>
 <body id="top" data-page="home">
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header>
-    <a class="logo" href="/home" aria-label="FestiVilar, accueil"><img src="/assets/sun.svg" width="46" height="46" alt="">FestiVilar</a>
+    <a class="logo" href="/home" aria-label="FestiVilar, accueil"><img src="/assets/logo.svg" width="46" height="46" alt="">FestiVilar</a>
     <button hidden type="button" aria-controls="menu" aria-expanded="false">Menu</button>
     <nav id="menu" aria-label="Navigation principale">
       <a href="/home#soiree">La soirée</a>
@@ -25,7 +28,14 @@
   </header>
   <main id="contenu">
     <section class="poster">
-      <img class="scene" src="/assets/desert.webp" fetchpriority="high" alt="">
+      <picture>
+        <source media="(max-width: 740px)" srcset="/assets/img/hero-concert-mobile.webp" width="1080" height="1440">
+        <img class="scene" src="/assets/img/hero-concert.webp" width="1920" height="1440" fetchpriority="high" alt="Le public du FestiVilar 1 face à la scène, à la tombée de la nuit">
+      </picture>
+      <video class="scene" data-hero-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <source data-src="/assets/img/hero-concert.webm" type="video/webm">
+        <source data-src="/assets/img/hero-concert.mp4" type="video/mp4">
+      </video>
       <div class="title">
         <p data-block="hero_kicker">by FestiVilar</p>
         <h1 data-block="hero_title">MDL's Winter Party</h1>
@@ -54,6 +64,24 @@
           <ul data-artists></ul>
         </div>
       </div>
+    </section>
+    <section id="fv1" aria-labelledby="fv1-titre">
+      <div class="split">
+        <h2 id="fv1-titre">FestiVilar #1</h2>
+        <div>
+          <h3>Mai 2026. 500 spectateurs, une vraie scène.</h3>
+          <p>Une vingtaine de groupes et d'artistes lycéens, des ingés son pros, un public de plus de 500 personnes. La Winter Party, c'est la suite.</p>
+          <a class="link" href="/about">L'histoire du festival →</a>
+        </div>
+      </div>
+      <ul class="gallery">
+        <li class="wide"><img src="/assets/img/final-sur-scene.webp" width="1920" height="1440" loading="lazy" alt="Le final : tous les musiciens sur scène, bras levés"></li>
+        <li><img src="/assets/img/fv1-chanteuse-rose.webp" width="1100" height="825" loading="lazy" alt="Une chanteuse en robe rose sur scène"></li>
+        <li><img src="/assets/img/fv1-guitariste.webp" width="1100" height="825" loading="lazy" alt="Un guitariste en lunettes de soleil"></li>
+        <li><img src="/assets/img/fv1-violoncelle.webp" width="1100" height="825" loading="lazy" alt="Une violoncelliste souriante devant la bannière FestiVilar"></li>
+        <li><img src="/assets/img/fv1-potes.webp" width="1100" height="825" loading="lazy" alt="Des amis qui crient de joie dans le public"></li>
+        <li class="band"><img src="/assets/img/fv1-choeur.webp" width="1100" height="825" loading="lazy" alt="Un chœur de lycéennes, bras levés"></li>
+      </ul>
     </section>
     <section class="split" id="infos">
       <h2>Infos pratiques</h2>
@@ -88,7 +116,7 @@
     </section>
   </main>
   <footer>
-    <a class="logo" href="/home"><img src="/assets/sun.svg" width="40" height="40" alt="">FestiVilar</a>
+    <a class="logo" href="/home"><img src="/assets/logo.svg" width="40" height="40" alt="">FestiVilar</a>
     <span class="links">
       <a href="/about">À propos</a>
       <a data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>

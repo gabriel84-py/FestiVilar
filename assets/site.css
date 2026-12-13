@@ -1,5 +1,5 @@
-/* Hallmark · FestiVilar · affiche panoramique · v2.0.0 */
-/* Critique · préserver le ciel entre le nom et les enceintes. */
+/* FestiVilar · affiche panoramique · v3.0.0 */
+/* Un concert, pas une rave : vraies photos du FestiVilar 1, lumière chaude, le mur d'enceintes en symbole. */
 @font-face{font-family:Big;src:url(big-shoulders-display-latin-900-normal.woff2);font-weight:900;font-display:swap}
 @font-face{font-family:Saira;src:url(saira-extra-condensed-latin-700-normal.woff2);font-weight:700;font-display:swap}
 :root {
@@ -7,6 +7,7 @@
   --ink:#19120e;
   --fire:#fa6025;
   --sky:#b52f08;
+  --sun:#ffb81c;
   --shade:#30090080;
   --ground:#100902e6;
   --veil:#190c06a8;
@@ -43,10 +44,16 @@ nav a:hover,footer a:hover {text-decoration:underline;text-underline-offset:6px}
 .ticket:active {transform:scale(.97)}
 .logo img,.base a {transition:transform .35s var(--ease)}
 .poster {position:relative;isolation:isolate;height:max(640px,100svh);overflow:hidden;background:var(--sky)}
-.scene,.poster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.scene {min-width:137svh;left:50%;transform:translateX(-50%);animation:settle 1.4s var(--ease)}
-@keyframes settle {from {transform:translateX(-50%) scale(1.035)}}
-.poster:after {content:"";background:linear-gradient(var(--shade),transparent 58%,transparent 82%,var(--ground))}
+.scene,.poster:before,.poster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene {object-fit:cover;object-position:50% 62%;animation:settle 1.6s var(--ease)}
+video.scene {opacity:0;transition:opacity 1.2s var(--ease)}
+video.scene.on {opacity:1}
+@keyframes settle {from {transform:scale(1.04)}}
+/* Voile chaud (palette FV) + lisibilité du titre en haut et des infos en bas */
+.poster:before {content:"";z-index:0;pointer-events:none;background:linear-gradient(170deg,#fa602540,#b52f0826 45%,transparent 70%);mix-blend-mode:soft-light}
+.poster:after {content:"";z-index:0;pointer-events:none;background:linear-gradient(#19120ed9,#19120e66 30%,transparent 52%,transparent 66%,#100902f2)}
+.poster>.title,.poster>.base {z-index:1}
+.title h1,.title p,.base {text-shadow:0 2px 24px #19120e99}
 .title {position:absolute;top:15%;width:100%;text-align:center}
 .title p {display:flex;justify-content:center;align-items:center;gap:16px;max-width:none;margin:0 0 2.4svh;letter-spacing:.08em}
 .title p:before,.title p:after {content:"";width:54px;height:2px;background:currentColor}
@@ -61,7 +68,7 @@ section:not(.poster),footer {padding:clamp(64px,8vw,160px) var(--pad)}
 .split {display:grid;grid-template-columns:1fr 1fr;gap:5vw}
 #festival h2,#soiree h2 {color:var(--fire)}
 #soiree .cta,#festival .cta {margin-top:40px;background:var(--fire);color:var(--ink)}
-.countdown {font:700 clamp(22px,1.8vw,34px)/1 var(--label);text-transform:uppercase;letter-spacing:.04em;color:var(--fire);margin-top:28px}
+.countdown {font:700 clamp(22px,1.8vw,34px)/1 var(--label);text-transform:uppercase;letter-spacing:.04em;color:var(--sun);margin-top:28px}
 footer .links {display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;justify-content:flex-end}
 .link,details a {text-decoration:underline;text-underline-offset:4px}
 #infos p+p {margin-top:12px}
@@ -76,12 +83,52 @@ details {border-bottom:1px solid;padding-bottom:20px;margin-bottom:20px}
 summary {cursor:pointer;font-size:clamp(24px,2vw,40px);padding:8px 0}
 #infos .ticket {margin-top:32px}
 footer {padding-block:44px}
-section.booking {background:linear-gradient(var(--shade),var(--veil)),url(desert.webp) center 68%/cover;padding-block:max(144px,12vw) 6vw}
+section.booking {background:linear-gradient(#19120ecc,#19120e59 45%,#19120ee6),url(img/foule-crepuscule.webp) center 55%/cover;padding-block:max(144px,12vw) 6vw}
+[data-page=about] section.booking {background-image:linear-gradient(#19120ecc,#19120e40 45%,#19120ef2),url(img/final-sur-scene.webp);background-position:center 40%}
+.tagline {font:700 clamp(24px,2.4vw,46px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.02em;color:var(--sun);max-width:none;margin:0}
 .booking h1 {font-size:17vw;margin-bottom:4vw}
 .form a {text-decoration:underline;text-underline-offset:4px}
 iframe {width:100%;height:max(750px,85svh);border:none;background:var(--paper)}
 small {display:block;max-width:72ch;margin-top:3rem}
+/* FestiVilar #1 en images */
+#fv1 {background:var(--ink)}
+#fv1 h2 {color:var(--sun)}
+#fv1 .link {display:inline-block;margin-top:24px;font:700 clamp(20px,1.55vw,28px)/1 var(--label);text-transform:uppercase}
+.gallery {list-style:none;padding:0;margin:clamp(40px,5vw,96px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,16.5vw,300px);gap:clamp(8px,1vw,16px)}
+.gallery li,.stats li,.team li {max-width:none}
+.gallery li {overflow:hidden;background:#2a1d16}
+.gallery li.wide {grid-column:span 2;grid-row:span 2}
+.gallery li.band {grid-column:1/-1;grid-row:span 2}
+.gallery li.band img {object-position:50% 30%}
+.gallery img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+@media(hover:hover){.gallery li:hover img {transform:scale(1.04)}}
+.gallery.strip {grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(200px,22vw,420px);margin:0;padding:0 var(--pad) clamp(64px,8vw,160px);background:var(--ink)}
+/* À propos : chiffres clés, texte détaillé, équipe, contact */
+#chiffres {background:var(--fire);color:var(--ink)}
+.stats {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,48px)}
+.stats li {border-top:3px solid;padding-top:18px}
+.stats strong {display:block;font:900 clamp(52px,5.6vw,124px)/.9 var(--display);letter-spacing:-.012em;white-space:nowrap}
+.stats span {display:block;margin-top:10px;font:700 clamp(18px,1.55vw,28px)/1.1 var(--label);text-transform:uppercase}
+.stats-note {margin:clamp(28px,3vw,48px) 0 0;max-width:none;font-size:clamp(16px,1.2vw,22px)}
+.prose {white-space:pre-line}
+.more {margin-top:32px;border-top:1px solid;border-bottom:1px solid;padding:4px 0 24px}
+.more summary {font-size:clamp(22px,1.8vw,34px);color:var(--sun)}
+.more h3 {font-size:clamp(30px,3vw,60px);margin:36px 0 14px}
+#organisation {background:var(--paper);color:var(--ink)}
+#organisation h2 {color:var(--sky)}
+#equipe {background:var(--ink)}
+#equipe h2 {color:var(--fire);margin-bottom:clamp(32px,4vw,72px)}
+.team {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,36px)}
+.team li {border-top:3px solid var(--fire);padding-top:20px}
+.team li.all {grid-column:1/-1;border-color:var(--sun)}
+.team h3 {font-size:clamp(34px,3.2vw,64px)}
+.team .role {font:700 clamp(17px,1.3vw,24px)/1.1 var(--label);text-transform:uppercase;color:var(--sun);margin:8px 0 12px}
+.team p {font-size:clamp(16px,1.2vw,22px);margin:0}
+#contact {background:var(--fire);color:var(--ink)}
+.actions {display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.ticket.alt {background:var(--paper);color:var(--ink)}
 @media(max-width:900px){
+  .team {grid-template-columns:1fr 1fr}
   .logo {font-size:25px;gap:8px}
   .logo img {width:36px;height:auto}
   nav {gap:2vw}
@@ -105,20 +152,19 @@ small {display:block;max-width:72ch;margin-top:3rem}
   .title p {font-size:18px;margin-bottom:3svh}
   .title h1 {transform:scaleY(1.9);font-size:min(22vw,12svh)}
   .title h1.long {font-size:17vw;transform:scaleY(1.2)}
-  .poster:after {background:linear-gradient(var(--shade),transparent 30%,var(--shade) 50%,transparent 68%,transparent 84%,var(--ground))}
-  .poster {background:linear-gradient(var(--sky) 70%,var(--ink) 88%)}
-  .scene {min-width:0;width:clamp(100%,108svh,180%);height:auto;max-height:82%;top:auto;bottom:6%;mask-image:linear-gradient(transparent,black 30%,black 90%,transparent)}
-  .base {top:48%;align-items:start;justify-content:center;gap:6vw}
-  .base a {bottom:0}
-  .base {font-size:19px;bottom:5%}
+  .scene {object-position:50% 40%}
+  .poster:after {background:linear-gradient(#19120ee6,#19120e80 34%,transparent 56%,transparent 62%,#100902f2)}
+  .base {font-size:19px;bottom:4%;align-items:end}
   .base>span {gap:8px;max-width:39%}
-  .base a {width:44px;height:44px;left:calc(50% - 22px)}
+  .base a {width:44px;height:44px;left:calc(50% - 22px);bottom:0}
+  .gallery {grid-template-columns:1fr 1fr;grid-auto-rows:36vw}
+  .gallery li.band {grid-row:span 1}
+  .gallery.strip {grid-template-columns:1fr;grid-auto-rows:64vw;gap:8px}
+  .stats {grid-template-columns:1fr 1fr;row-gap:32px}
+  .team {grid-template-columns:1fr}
   .booking h1 {font-size:21vw}
 }
 @media(max-width:740px) and (min-aspect-ratio:53/100){
-  .base {top:auto;align-items:center;justify-content:space-between}
-  .base a {bottom:auto}
-  .scene {bottom:0;height:100%;max-height:none;min-width:140svh;mask-image:none}
   .title {top:19%}
   .title h1 {transform:scaleY(1.35)}
 }
@@ -127,7 +173,6 @@ small {display:block;max-width:72ch;margin-top:3rem}
   header .logo img {display:none}
 }
 @media(min-width:741px) and (max-aspect-ratio:1/1){
-  .scene {min-width:0;width:180%;height:100%}
   .title {top:20%}
   .title h1 {transform:scaleY(1.38);transform-origin:top}
 }

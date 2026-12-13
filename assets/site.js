@@ -162,9 +162,25 @@ async function featured() {
   if (form) booking(ev)
 }
 
+// ---------- Vidéo du hero (accueil) ----------
+// Uniquement sur grand écran, sans « réduire les animations » ni « économie de données ».
+// Sinon on garde la photo : rien n'est téléchargé.
+function heroVideo() {
+  const video = document.querySelector('[data-hero-video]')
+  if (!video) return
+  const saveData = navigator.connection && navigator.connection.saveData
+  const ok = matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData
+  if (!ok) return video.remove()
+  video.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src })
+  video.addEventListener('playing', () => video.classList.add('on'), { once: true })
+  video.load()
+  video.play().catch(() => video.remove())
+}
+
 // ---------- Démarrage ----------
 // Le contenu d'abord, puis l'événement : « Billetterie fermée » doit avoir le dernier mot sur les boutons.
 async function start() {
+  heroVideo()
   if (page === 'home' || page === 'about') await content(page).catch(console.warn)
   if (page !== 'home' && page !== 'reservation') return
   try {
