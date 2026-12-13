@@ -49,7 +49,7 @@ nav a:hover,footer a:hover {text-decoration:underline;text-underline-offset:6px}
 .scene,.poster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .scene {object-fit:cover;object-position:50% 62%}
 img.scene {filter:saturate(.79) sepia(.17);animation:settle 1.6s var(--ease)}
-video.scene {pointer-events:none;user-select:none;opacity:0;transition:opacity 1.2s var(--ease)}
+video.scene {pointer-events:none;user-select:none;opacity:0;transition:opacity .6s var(--ease)}
 video.scene.on {opacity:1}
 @keyframes settle {from {transform:scale(1.04)}}
 /* Voile chaud (palette FV) + lisibilité du titre en haut et des infos en bas */
@@ -109,7 +109,9 @@ details[open]:not(.closing)>summary:after {transform:rotate(180deg)}
 summary:focus-visible {outline-color:currentColor;outline-offset:-3px;box-shadow:none}
 #infos .ticket {margin-top:32px}
 footer {padding-block:44px}
-section.booking {padding-block:clamp(116px,10vw,192px) clamp(28px,3vw,60px);background:linear-gradient(var(--ground),var(--shade)),url(/assets/img/nuit-lumieres-violettes.webp) center/cover}
+/* Bandeaux : la photo reste visible, voile juste assez fort pour lire le texte (photo modifiable dans l'admin : --banner) */
+section.booking {padding-block:clamp(116px,10vw,192px) clamp(28px,3vw,60px);background:linear-gradient(#19120eb3,#19120e4d 45%,#19120ed9),var(--banner,url(/assets/img/nuit-lumieres-violettes.webp)) center 45%/cover}
+.booking h1,.booking h2,.booking p {text-shadow:0 2px 18px #19120ee6,0 1px 3px #19120e99}
 .booking h1 {font-size:clamp(56px,7vw,125px);margin-bottom:20px}
 [data-page=reservation] .booking h2 {font:700 clamp(25px,2.2vw,40px)/1.1 var(--label)}
 .booking p {max-width:none;margin:12px 0 0}
@@ -120,8 +122,8 @@ section.form {padding:clamp(24px,3vw,56px) max(4vw,(100% - 1080px)/2)}
 .form .booking-head a {display:inline-block;padding-block:6px}
 .form .booking-head a:hover {text-decoration-thickness:2px}
 .form h2 {font-size:clamp(32px,3vw,56px)}
-[data-page=about] section.booking {display:grid;grid-template-columns:4fr 5fr;gap:4vw;align-items:center;background:var(--ink)}
-[data-page=about] .booking img {width:100%;height:auto;display:block}
+[data-page=about] section.booking {padding-block:max(144px,12vw) 6vw;background-image:linear-gradient(#19120ecc,#19120e40 45%,#19120ef2),var(--banner,url(/assets/img/final-sur-scene.webp));background-position:center 40%}
+[data-page=about] .booking h1 {font-size:17vw;margin-bottom:4vw}
 header a,header button {white-space:nowrap}
 .insta {display:grid;place-items:center;width:48px;height:48px;margin-right:clamp(8px,1.5vw,24px);transition:transform .25s var(--ease),color .2s}
 .insta svg,.social svg {fill:none;stroke:currentColor;stroke-width:1.8}
@@ -228,7 +230,9 @@ small {display:block;max-width:76ch;margin-top:24px;font-size:16px}
   .crest svg {height:23px}
   .gallery {grid-template-columns:1fr 1fr;grid-auto-rows:36vw}
   .gallery li.band {grid-row:span 1}
-  #programme .split,[data-page=about] section.booking {grid-template-columns:minmax(0,1fr);gap:24px}
+  #programme .split {grid-template-columns:minmax(0,1fr);gap:24px}
+  [data-page=about] section.booking {background-image:linear-gradient(#19120ecc,#19120e40 45%,#19120ef2),var(--banner,url(/assets/img/final-sur-scene-1600.webp))}
+  [data-page=about] .booking h1 {font-size:21vw}
   #programme figure {order:1}
   #programme h2 {font-size:13vw;margin-bottom:24px;padding-bottom:20px}
   .gallery li.big {grid-column:span 2;grid-row:span 2}
