@@ -144,7 +144,9 @@ export function renderPage(html, page, values, { instagram, credits } = {}) {
     const sources = videos.flatMap((f) => {
       const v = values[f.key] || f.default;
       const media = f.slot ? ` data-media="(orientation: ${f.slot})"` : '';
-      const files = v === f.default ? [v.replace(/\.mp4$/, '.webm'), v] : [v];
+      const webm = v.replace(/\.mp4$/, '.webm');
+      // MP4 d'abord sur téléphone (décodage matériel sur iPhone), WebM d'abord sur ordinateur (plus léger)
+      const files = v !== f.default ? [v] : f.slot === 'portrait' ? [v, webm] : [webm, v];
       return files.map((file) => `<source data-src="${esc(file)}"${media} type="${/\.webm$/i.test(file) ? 'video/webm' : 'video/mp4'}">`);
     });
     out = out.replace(/(<video\b[^>]*\sdata-hero-video[^>]*>)([\s\S]*?)(<\/video>)/i, (_, open, _inner, close) =>
