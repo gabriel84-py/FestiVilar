@@ -229,7 +229,7 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 
 ## Direction artistique (front)
 
-> **Règle d'or : nos typos, notre mood, leur niveau de finition.** Le site doit être *très beau*. On s'inspire de deux sites qu'on aime pour la mise en scène, sans jamais copier leurs polices, leurs couleurs ni leurs images.
+> **Règle d'or : garder notre identité, avoir une DA et un site magnifiques.** On s'inspire de trois références, *Sirāt*, [wildeweide.nl](https://wildeweide.nl) et [paradigmfestival.com](https://www.paradigmfestival.com), et on ajoute **notre grain de sel** pour être nous. On ne copie jamais leurs polices, leurs couleurs ni leurs images.
 >
 > **On est un concert, pas une rave.**
 
@@ -248,23 +248,34 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 
 ### Inspirations
 
-| Site | Ce qu'on aime | Ce qu'on en tire chez nous |
+| Référence | Ce qu'on aime | Ce qu'on en tire chez nous |
 |---|---|---|
+| *Sirāt* (film d'Oliver Laxe) | **Le mur d'enceintes**, monumental et presque sacré. La lumière chaude et rasante, le grain de pellicule, les cadrages larges où l'humain est petit face au son. Le titre en typo énorme. | Les enceintes comme **symbole** et élément graphique récurrent : logo, séparateurs de sections, objets détourés. Une lumière chaude (orange FV) et un grain léger. Des titres monumentaux en Big Shoulders. **Sans** le désert post-apocalyptique ni le côté rave. |
 | [wildeweide.nl](https://wildeweide.nl) | **Notre modèle de ton.** Un univers ludique, coloré et chaleureux : objets détourés qui flottent sur la page, curseur personnalisé, header avec la date à gauche, le nom au centre et un bouton « Kaarten » en pastille toujours visible. Le hero est une vidéo de concert, le ton est joueur. Les cartes line-up donnent le rôle, l'origine, une bio drôle et des liens d'écoute. | **Nos** objets détourés : enceintes, guitares, micros, câbles jack, bonnets et flocons (c'est une soirée d'hiver), qui flottent ou défilent au scroll. Curseur en forme de petite enceinte (desktop seulement). Bouton Billetterie toujours visible. Cartes de groupes : lycée, style, bio courte et drôle, lien d'écoute. |
 | [paradigmfestival.com](https://www.paradigmfestival.com) | **La finition typographique** : titre géant étiré, date au-dessus du titre, line-up en noms énormes en capitales qui remplissent toute la largeur (avec « B2B » en petit), un seul CTA « Tickets » encadré. On ne reprend pas son côté club/techno. | Line-up en **Big Shoulders géant** qui remplit la largeur, avec le lycée en petit à la place du « B2B ». Date au-dessus du titre. Un seul CTA principal : « Réserver ma place · 3 € ». Un grain léger au maximum, sans effet « poussière ». |
 
+### Notre grain de sel (ce qui nous rend uniques)
+
+- **Les vraies photos du FestiVilar 1** (Drive en cours de constitution) : des lycéens sur scène, le public, les potes, la buvette. C'est la matière première n°1 du site et elle passe avant toute image générée. Un festival lycéen se raconte avec ses vrais visages (penser au droit à l'image, voir les garde-fous).
+- **Le soleil FestiVilar** (`assets/sun.svg`) et l'orange et le jaune du logo.
+- **Le ton lycéen décalé** : des textes drôles, des clins d'œil (« pense à ton retour avant de venir »), le tutoiement.
+- **Le live** : des instruments, des groupes, une vraie scène. Les enceintes sont là pour un concert.
+- **La saison** : pour la Winter Party, une touche d'hiver (bonnets, flocons, lumières chaudes dans le froid).
+
 ### Pistes concrètes pour le front (par priorité)
 
-1. **Nouvelle image d'ouverture** : le mur d'enceintes dans un **contexte de concert**, sur une scène avec des lumières chaudes, des instruments et éventuellement une touche d'hiver. On abandonne la foule dans le désert. Idéalement une vraie photo de la salle ou des groupes, sinon une illustration.
-2. **Line-up typographique géant** façon Paradigm dans `#programme`, alimenté par `artists` de `/api/featured`.
-3. **Enceintes et objets de concert détourés** qui accompagnent le scroll (parallaxe légère) : notre version des objets de Wilde Weide.
-4. **Header** : date à gauche, bouton Billetterie collant (*sticky*), lisible sur mobile.
-5. **Hero vidéo** optionnelle : courts extraits des **répétitions des groupes** (instruments, voix, pas de DJ), en `<video muted loop playsinline>` avec un poster, auto-hébergée et légère (moins de 3 Mo).
-6. **Micro-interactions** joueuses : survols, apparition des titres au scroll, curseur enceinte.
+1. **Nouvelle image d'ouverture** : le mur d'enceintes dans un **contexte de concert**, sur une scène avec des lumières chaudes et des instruments, et éventuellement une touche d'hiver. On abandonne la foule dans le désert. Priorité aux **photos du FestiVilar 1** (traitées en lumière chaude et grain léger pour unifier), avec des enceintes détourées par-dessus.
+2. **Galerie « FestiVilar 1 »** : un bandeau ou une mosaïque des meilleures photos, pour montrer que c'est réel et donner envie.
+3. **Line-up typographique géant** façon Paradigm dans `#programme`, alimenté par `artists` de `/api/featured`.
+4. **Enceintes et objets de concert détourés** qui accompagnent le scroll (parallaxe légère) : notre version des objets de Wilde Weide.
+5. **Header** : date à gauche, bouton Billetterie collant (*sticky*), lisible sur mobile.
+6. **Hero vidéo** optionnelle : courts extraits des **répétitions des groupes** (instruments, voix, pas de DJ), en `<video muted loop playsinline>` avec un poster, auto-hébergée et légère (moins de 3 Mo).
+7. **Micro-interactions** joueuses : survols, apparition des titres au scroll, curseur enceinte.
 
 ### Garde-fous
 
 - **On est un concert, pas une rave**, et ça passe aussi par les images, les vidéos et les textes.
+- **Droit à l'image** : beaucoup de mineurs sur les photos du FestiVilar 1. Il faut une autorisation, ou ne publier que des photos où personne n'est identifiable sans accord (vue de dos, de loin, flou), et retirer toute photo sur simple demande. Avant publication, supprimer les métadonnées (EXIF, GPS) et compresser en WebP.
 - **Mobile d'abord** : le public, ce sont des lycéens sur téléphone. Le site doit charger vite en 4G : images en WebP/AVIF et lazy-load.
 - **`prefers-reduced-motion`** respecté : aucune animation imposée.
 - **CSP du back** : pas de script inline ni de CDN. Polices, vidéos et images doivent être auto-hébergées dans `front/assets/`.
