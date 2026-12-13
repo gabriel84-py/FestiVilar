@@ -14,7 +14,7 @@ export function parse(schema, data) {
   return result.data;
 }
 
-export const PAGES = ['home', 'about'];
+export { PAGE_KEYS as PAGES } from './siteSchema.js';
 
 export const slugSchema = z
   .string()
@@ -28,8 +28,8 @@ const imageUrl = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => /^https:\/\/[^\s]+$/i.test(v) || /^\/assets\/[\w\-./]+$/.test(v), {
-    message: 'doit commencer par https:// ou /assets/',
+  .refine((v) => /^https:\/\/[^\s]+$/i.test(v) || /^\/(assets|media)\/[\w\-./]+$/.test(v), {
+    message: 'doit commencer par https://, /assets/ ou /media/',
   })
   .refine((v) => !v.includes('..'), { message: 'chemin invalide' })
   .nullable()

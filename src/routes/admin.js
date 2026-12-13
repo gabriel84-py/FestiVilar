@@ -33,7 +33,7 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
   const cookieName = sessionCookieName(config);
 
   router.use(noStore);
-  router.use(sameOriginOnly(config));
+  router.use(sameOriginOnly(config, { allowBinary: (req) => req.method === 'POST' && req.path === '/media' }));
 
   // ---------- Authentification ----------
 
@@ -269,6 +269,36 @@ export function adminApiRouter({ db, config, services, loginRateLimit = { window
     const page = checkPage(req.params.page);
     const key = parse(contentKeySchema, req.params.key);
     if (!repos.content.delete(page, key)) throw new HttpError(404, 'NOT_FOUND', 'Bloc introuvable');
+    res.status(204).end();
+  });
+
+  // ---------- Site : tout le contenu modifiable, page par page ----------
+
+  router.get('/site', (req, res) => {
+    res.json(services.site.snapshot());
+  });
+
+  router.put('/site/:page', (req, res) => {
+    const snapshot = services.site.save(req.params.page, req.body?.values);
+    req.log?.info({ page: req.params.page, keys: Object.keys(req.body?.values ?? {}) }, 'Contenu du site modifié');
+    res.json(snapshot);
+  });
+
+  // ---------- Médiathèque ----------
+
+  router.get('/media', async (req, res) => {
+    res.json({ media: await services.media.list() });
+  });
+
+  // Corps brut (image/* ou video/*), nom d'origine dans X-File-Name
+  router.post('/media', async (req, res) => {
+    const media = await services.media.upload(req);
+    req.log?.info({ file: media.url, kind: media.kind, bytes: media.bytes }, 'Média importé');
+    res.status(201).json(media);
+  });
+
+  router.delete('/media/:id', (req, res) => {
+    services.media.remove(parse(idSchema, req.params.id));
     res.status(204).end();
   });
 

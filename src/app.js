@@ -64,7 +64,12 @@ export function createApp({ config, logger, db, services, adminOptions = {} }) {
     noStore,
     express.static(ADMIN_UI_DIR, { index: 'index.html', dotfiles: 'ignore', redirect: true }),
   );
-  app.use(pagesRouter(config));
+  // Médiathèque : noms aléatoires, donc cache long sans risque
+  app.use(
+    '/media',
+    express.static(config.mediaDir, { index: false, dotfiles: 'ignore', immutable: true, maxAge: '365d', fallthrough: true }),
+  );
+  app.use(pagesRouter(config, services));
   app.use(pageNotFound(config));
 
   app.use(errorHandler(config));

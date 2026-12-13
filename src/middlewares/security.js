@@ -46,7 +46,7 @@ export function requireAdmin({ auth, config }) {
 //  - requêtes qui modifient : Origin doit être celle du site ;
 //  - corps obligatoirement en JSON (un formulaire HTML cross-site ne peut pas
 //    envoyer d'application/json sans preflight CORS, que l'on n'autorise pas).
-export function sameOriginOnly(config) {
+export function sameOriginOnly(config, { allowBinary = () => false } = {}) {
   const SAFE = new Set(['GET', 'HEAD', 'OPTIONS']);
   return (req, res, next) => {
     if (SAFE.has(req.method)) return next();
@@ -62,7 +62,9 @@ export function sameOriginOnly(config) {
     }
 
     const hasBody = Number(req.get('content-length') ?? 0) > 0 || req.get('transfer-encoding');
-    if (hasBody && !req.is('application/json')) {
+    // Exception : l'envoi de fichiers (corps binaire image/* ou video/*). Un formulaire
+    // cross-site ne peut pas envoyer ces types sans preflight CORS, refusé ici.
+    if (hasBody && !req.is('application/json') && !(allowBinary(req) && req.is(['image/*', 'video/*']))) {
       return next(new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Corps attendu en application/json'));
     }
     next();
