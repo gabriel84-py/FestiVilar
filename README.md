@@ -14,61 +14,52 @@ Le JS commun est `assets/site.js`. Les textes s'éditent dans l'admin du back (`
 
 ## Direction artistique
 
-> **Règle d'or : garder notre identité, avoir une DA et un site magnifiques.** On s'inspire de trois références, *Sirāt*, [wildeweide.nl](https://wildeweide.nl) et [paradigmfestival.com](https://www.paradigmfestival.com), et on ajoute **notre grain de sel** pour être nous. On ne copie jamais leurs polices, leurs couleurs ni leurs images.
+> **Le front actuel plaît vraiment : on garde sa structure, ses typos, sa mise en page et sa palette.** Le seul reproche, c'est qu'il fait **un peu trop « rave »**. On corrige ça avec le minimum de changements, sans le transformer en copie de nos inspirations.
 >
 > **On est un concert, pas une rave.**
 
 ### Notre identité (non négociable)
 
-- **Symbole du FestiVilar : le mur d'enceintes géantes**, repris de *Sirāt* (Oliver Laxe). On garde **l'objet**, pas l'univers du film : ni désert post-apocalyptique, ni teknival, ni foule de silhouettes façon rave.
-- **Mood** : la fiche `mdlwinterparty.md` le dit, « un concert, pas une rave ». C'est une soirée **conviviale et chaleureuse, un peu décalée**, une ambiance de festival d'hiver. Des groupes de lycéens jouent en live sur une vraie scène, devant leurs amis, leurs familles et le public local.
-- **À éviter** :
-  - l'ambiance sombre ou inquiétante ;
-  - le désert et la poussière en décor principal ;
-  - les codes techno/club (DJ, stroboscopes, rave).
-- **Typos du site** : Big Shoulders Display 900 (titres) et Saira Extra Condensed 700 (labels, boutons), déjà auto-hébergées dans `assets/`.
-- **Couleurs** : encre `#19120e`, crème `#fff1cd`, orange feu `#fa6025`, rouge `#b52f08` (variables CSS de `site.css`), cohérentes avec la charte des affiches (orange FV `#E8471F`, jaune FV `#FFB81C`). Ce sont des couleurs chaudes, mais au service d'une soirée conviviale, pas d'un désert.
+- **Symbole du FestiVilar : le mur d'enceintes géantes**, repris de *Sirāt* (Oliver Laxe). On garde **l'objet**, pas l'univers du film : ni désert post-apocalyptique, ni teknival, ni foule anonyme façon rave.
+- **Mood** : comme le dit la fiche `mdlwinterparty.md`, « un concert, pas une rave ». Une soirée conviviale et chaleureuse, un peu décalée, ambiance festival d'hiver, avec des groupes lycéens en live devant leurs amis et leurs familles.
+- **Typos** : Big Shoulders Display 900 (titres) et Saira Extra Condensed 700 (labels, boutons), auto-hébergées dans `assets/`.
+- **Couleurs** (variables de `site.css`) : encre `#19120e`, crème `#fff1cd`, orange feu `#fa6025` et rouge `#b52f08`, cohérentes avec la charte des affiches (orange FV `#E8471F`, jaune FV `#FFB81C`).
 
-> ⚠️ **Le front actuel est jugé trop « rave »** : l'image d'ouverture `desert.webp` montre une foule dans le désert devant un mur de son. Il faut garder les enceintes et changer le décor (voir les pistes ci-dessous).
+### Décidé : remplacer l'image d'ouverture par une vraie photo du FestiVilar 1
 
-### Inspirations
+C'est ce qui donne le plus le côté rave aujourd'hui : `desert.webp` montre une foule anonyme dans un désert poussiéreux qui marche vers un mur de son. **Ce seul changement fait environ 70 % du résultat.**
 
-| Référence | Ce qu'on aime | Ce qu'on en tire chez nous |
+- **Desktop : photo #243**, la foule face à la scène à l'heure bleue, avec la fumée dorée et les colonnes d'enceintes. Elle garde le côté monumental et la lumière chaude, mais on voit une vraie scène, un vrai public, un vrai lieu.
+- **Mobile : photo #179**, verticale, mains levées.
+- **Rester dans la palette** : un léger étalonnage chaud (orange et encre) en CSS, avec un dégradé par-dessus, comme le fait déjà `.poster:after`.
+- **Le mur d'enceintes reste, mais en symbole** : le logo (proposition « Mur de Sirāt » dans `design/logo-enceinte/` de la branche `back`) et d'éventuels séparateurs de sections. Il ne revient plus en photo.
+- **Les photos sont dans le Drive** : « Photos » → « ⭐ Sélection site FestiVilar » → `1_Hero`. À exporter en WebP, sans métadonnées (EXIF, GPS), en 2048 px maximum.
+
+### Inspirations : le niveau de finition, pas la forme
+
+| Référence | Ce qu'on en garde | Ce qu'on **ne** reprend **pas** |
 |---|---|---|
-| *Sirāt* (film d'Oliver Laxe) | **Le mur d'enceintes**, monumental et presque sacré. La lumière chaude et rasante, le grain de pellicule, les cadrages larges où l'humain est petit face au son. Le titre en typo énorme. | Les enceintes comme **symbole** et élément graphique récurrent : logo, séparateurs de sections, objets détourés. Une lumière chaude (orange FV) et un grain léger. Des titres monumentaux en Big Shoulders. **Sans** le désert post-apocalyptique ni le côté rave. |
-| [wildeweide.nl](https://wildeweide.nl) | **Notre modèle de ton.** Un univers ludique, coloré et chaleureux : objets détourés qui flottent sur la page, curseur personnalisé, header avec la date à gauche, le nom au centre et un bouton « Kaarten » en pastille toujours visible. Le hero est une vidéo de concert, le ton est joueur. Les cartes line-up donnent le rôle, l'origine, une bio drôle et des liens d'écoute. | **Nos** objets détourés : enceintes, guitares, micros, câbles jack, bonnets et flocons (c'est une soirée d'hiver), qui flottent ou défilent au scroll. Curseur en forme de petite enceinte (desktop seulement). Bouton Billetterie toujours visible. Cartes de groupes : lycée, style, bio courte et drôle, lien d'écoute. |
-| [paradigmfestival.com](https://www.paradigmfestival.com) | **La finition typographique** : titre géant étiré, date au-dessus du titre, line-up en noms énormes en capitales qui remplissent toute la largeur (avec « B2B » en petit), un seul CTA « Tickets » encadré. On ne reprend pas son côté club/techno. | Line-up en **Big Shoulders géant** qui remplit la largeur, avec le lycée en petit à la place du « B2B ». Date au-dessus du titre. Un seul CTA principal : « Réserver ma place · 3 € ». Un grain léger au maximum, sans effet « poussière ». |
+| *Sirāt* (film d'Oliver Laxe) | Le mur d'enceintes comme symbole, la lumière chaude, les titres monumentaux | Le désert post-apocalyptique, le côté rave |
+| [wildeweide.nl](https://wildeweide.nl) | Le **ton** : chaleureux, ludique, drôle dans les textes. Un bouton Billetterie toujours facile à trouver. | Les objets détourés qui flottent ou défilent à l'écran, le curseur personnalisé, les animations décoratives |
+| [paradigmfestival.com](https://www.paradigmfestival.com) | Le soin typographique, un seul appel à l'action clair (« Réserver ») | Le côté club/techno, les visuels saturés |
 
-### Notre grain de sel (ce qui nous rend uniques)
+### Pistes secondaires (légères, si besoin)
 
-- **Les vraies photos du FestiVilar 1** (Drive en cours de constitution) : des lycéens sur scène, le public, les potes, la buvette. C'est la matière première n°1 du site et elle passe avant toute image générée. Un festival lycéen se raconte avec ses vrais visages (penser au droit à l'image, voir les garde-fous).
-- **Le soleil FestiVilar** (`assets/sun.svg`) et l'orange et le jaune du logo.
-- **Le ton lycéen décalé** : des textes drôles, des clins d'œil (« pense à ton retour avant de venir »), le tutoiement.
-- **Le live** : des instruments, des groupes, une vraie scène. Les enceintes sont là pour un concert.
-- **La saison** : pour la Winter Party, une touche d'hiver (bonnets, flocons, lumières chaudes dans le froid).
+Rien d'obligatoire. Elles complètent le changement d'image sans toucher à la structure :
 
-### Pistes concrètes pour le front (par priorité)
-
-1. **Nouvelle image d'ouverture** : le mur d'enceintes dans un **contexte de concert**, sur une scène avec des lumières chaudes et des instruments, et éventuellement une touche d'hiver. On abandonne la foule dans le désert. Priorité aux **photos du FestiVilar 1** (traitées en lumière chaude et grain léger pour unifier), avec des enceintes détourées par-dessus.
-2. **Galerie « FestiVilar 1 »** : un bandeau ou une mosaïque des meilleures photos, pour montrer que c'est réel et donner envie.
-3. **Line-up typographique géant** façon Paradigm dans `#programme`, alimenté par `artists` de `/api/featured`.
-4. **Enceintes et objets de concert détourés** qui accompagnent le scroll (parallaxe légère) : notre version des objets de Wilde Weide.
-5. **Header** : date à gauche, bouton Billetterie collant (*sticky*), lisible sur mobile.
-6. **Hero vidéo** optionnelle : courts extraits des **répétitions des groupes** (instruments, voix, pas de DJ), en `<video muted loop playsinline>` avec un poster, auto-hébergée et légère (moins de 3 Mo).
-7. **Micro-interactions** joueuses : survols, apparition des titres au scroll, curseur enceinte.
+1. Des photos des musiciens dans `#programme` (lycée, style) dès que le line-up est connu.
+2. Une ou deux sections passées de l'encre au crème, et le jaune FV `#FFB81C` en petit accent.
+3. Des mots de concert : « groupes », « en live », « ordre de passage », « buvette ».
 
 ### Garde-fous
 
-- **On est un concert, pas une rave**, et ça passe aussi par les images, les vidéos et les textes.
-- **Droit à l'image** : beaucoup de mineurs sur les photos du FestiVilar 1. Il faut une autorisation, ou ne publier que des photos où personne n'est identifiable sans accord (vue de dos, de loin, flou), et retirer toute photo sur simple demande. Avant publication, supprimer les métadonnées (EXIF, GPS) et compresser en WebP.
-- **Mobile d'abord** : le public, ce sont des lycéens sur téléphone. Le site doit charger vite en 4G : images en WebP/AVIF et lazy-load.
-- **`prefers-reduced-motion`** respecté : aucune animation imposée.
-- **CSP du back** : pas de script inline ni de CDN. Polices, vidéos et images doivent être auto-hébergées dans `assets/`.
-- **On ne reprend pas** :
-  - leurs polices, leurs couleurs, leurs images ou leurs vidéos (droits d'auteur) ;
-  - la bannière cookies (on n'a aucun traceur, donc pas besoin) ;
-  - le popup newsletter, qui gênerait la réservation.
-- **La billetterie reste la priorité** jusqu'au 20/02/2027 : aucun effet ne doit gêner l'accès au bouton « Réserver ».
+- **Ne pas dénaturer le front** : pas d'objets qui volent, pas de parallaxe décorative, pas de curseur personnalisé, pas d'effets ajoutés « pour faire comme » les sites d'inspiration.
+- **Pas de codes rave** : pas de stroboscopes, de glitch, de lasers, de néons verts ou violets. Les vidéos V7, V19, V21 et V48 du FV1 en contiennent : à éviter dans le hero.
+- **Mobile d'abord** : le public, ce sont des lycéens sur téléphone. Le site doit charger vite en 4G : images en WebP et lazy-load.
+- **`prefers-reduced-motion`** respecté.
+- **CSP du back** : pas de script inline ni de CDN. Tout est auto-hébergé dans `assets/`.
+- **Droit à l'image** : les autorisations sont en place pour le FV1. Avant publication, retirer les métadonnées (EXIF, GPS).
+- **La billetterie reste la priorité** jusqu'au 20/02/2027.
 
 ## Règles (CSP du back)
 
