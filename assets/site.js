@@ -163,18 +163,24 @@ async function featured() {
 }
 
 // ---------- Vidéo du hero (accueil) ----------
-// Uniquement sur grand écran, sans « réduire les animations » ni « économie de données ».
-// Sinon on garde la photo : rien n'est téléchargé.
+// Partout, téléphone compris : version verticale légère (≈2,5 Mo) en portrait, 720p en paysage.
+// On garde la photo si : « réduire les animations », économie de données, connexion lente,
+// lecture automatique bloquée (mode économie d'énergie), ou vidéo qui ne démarre pas en 8 s.
 function heroVideo() {
   const video = document.querySelector('[data-hero-video]')
   if (!video) return
-  const saveData = navigator.connection && navigator.connection.saveData
-  const ok = matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches && !saveData
-  if (!ok) return video.remove()
-  video.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src })
-  video.addEventListener('playing', () => video.classList.add('on'), { once: true })
+  const c = navigator.connection
+  const slow = c && (c.saveData || /2g$/.test(c.effectiveType || '') || (c.downlink > 0 && c.downlink < 1))
+  if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) return video.remove()
+  video.querySelectorAll('source[data-src]').forEach(s => {
+    if (s.dataset.media && !matchMedia(s.dataset.media).matches) return s.remove()
+    s.src = s.dataset.src
+  })
+  if (!video.querySelector('source[src]')) return video.remove()
+  const giveUp = setTimeout(() => video.remove(), 8000)
+  video.addEventListener('playing', () => { clearTimeout(giveUp); video.classList.add('on') }, { once: true })
   video.load()
-  video.play().catch(() => video.remove())
+  video.play().catch(() => { clearTimeout(giveUp); video.remove() })
 }
 
 // ---------- Démarrage ----------

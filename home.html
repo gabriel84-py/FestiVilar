@@ -31,11 +31,13 @@
     <section class="poster">
       <picture>
         <source media="(max-width: 740px)" srcset="/assets/img/hero-concert-mobile.webp" width="1440" height="1920">
-        <img class="scene" src="/assets/img/hero-concert.webp" width="2560" height="1920" fetchpriority="high" alt="Le public du FestiVilar 1 face à la scène, à la tombée de la nuit">
+        <img class="scene" src="/assets/img/hero-concert.webp" width="2560" height="1920" fetchpriority="high" alt="Explosion de lumières violettes au-dessus de la foule du FestiVilar, la nuit">
       </picture>
       <video class="scene" data-hero-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
-        <source data-src="/assets/img/hero-concert.webm" type="video/webm">
-        <source data-src="/assets/img/hero-concert.mp4" type="video/mp4">
+        <source data-src="/assets/img/hero-concert-mobile.webm" data-media="(orientation: portrait)" type="video/webm">
+        <source data-src="/assets/img/hero-concert-mobile.mp4" data-media="(orientation: portrait)" type="video/mp4">
+        <source data-src="/assets/img/hero-concert.webm" data-media="(orientation: landscape)" type="video/webm">
+        <source data-src="/assets/img/hero-concert.mp4" data-media="(orientation: landscape)" type="video/mp4">
       </video>
       <div class="title">
         <p data-block="hero_kicker">by FestiVilar</p>
@@ -85,6 +87,7 @@
         <li><img src="/assets/img/nuit-chanteur-bleu.webp" width="1600" height="1200" loading="lazy" alt="Un chanteur à pleine voix dans la lumière bleue"></li>
         <li><img src="/assets/img/fv1-potes.webp" width="1600" height="1200" loading="lazy" alt="Des amis qui crient de joie dans le public"></li>
       </ul>
+      <p class="credits">Photos : <span data-list="photo_credits"><a href="https://www.instagram.com/nina.ealg/" target="_blank" rel="noopener noreferrer">@nina.ealg</a> et <a href="https://www.instagram.com/studio_rossignolofficiel/" target="_blank" rel="noopener noreferrer">@studio_rossignolofficiel</a></span></p>
     </section>
     <section class="split" id="infos">
       <div class="infos-head">
@@ -130,6 +133,7 @@
       <a href="/about">À propos</a>
       <a data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a href="#top">Haut de page ↑</a>
+      <a class="admin" href="/admin/" rel="nofollow">Admin</a>
     </span>
   </footer>
 </body>
