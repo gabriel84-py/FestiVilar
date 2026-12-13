@@ -16,7 +16,7 @@ const GALLERY_DEFAULT = [
   { src: '/assets/img/foule-danse-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Le public qui danse dans la lumière dorée du coucher de soleil' },
   { src: '/assets/img/groupe-faisceaux-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Un groupe sur scène au coucher du soleil, dans des faisceaux de lumière dorée' },
   { src: '/assets/img/fille-portrait-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Une festivalière rayonnante dans la lumière du soir' },
-  { src: '/assets/img/foule-cornes-bleu.webp', w: 1100, h: 1650, size: 'normal', alt: 'La foule fait les cornes devant la scène, sous les lumières bleues de la nuit' },
+  { src: '/assets/img/bassiste-cri.webp', w: 1100, h: 1650, size: 'normal', alt: 'Un bassiste chante à pleine voix sous les lumières violettes' },
 ];
 
 const ABOUT_GALLERY_DEFAULT = [
