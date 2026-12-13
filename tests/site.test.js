@@ -211,7 +211,7 @@ test('crédits photo : définis sur l’accueil, rendus en liens Instagram sur l
 
 test('photo remplacée : les variantes srcset de l’origine sont retirées', async () => {
   const { renderPage } = await import('../src/lib/render.js');
-  const html = '<head></head><img src="/assets/img/groupe-scene-bleu.webp" srcset="/assets/img/groupe-scene-bleu-960.webp 960w, /assets/img/groupe-scene-bleu.webp 2048w" sizes="50vw" alt="">';
+  const html = '<head></head><img src="/assets/img/foule-crepuscule.webp" srcset="/assets/img/foule-crepuscule-960.webp 960w, /assets/img/foule-crepuscule.webp 2048w" sizes="50vw" alt="">';
   const out = renderPage(html, 'home', { programme_photo: '/media/x.webp' });
   assert.equal(out, '<head></head><img src="/media/x.webp" sizes="50vw" alt="">');
   assert.equal(renderPage(html, 'home', {}), html);
