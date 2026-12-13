@@ -1,3 +1,4 @@
+import os from 'node:os';
 import path from 'node:path';
 import { z } from 'zod';
 
@@ -21,6 +22,7 @@ const schema = z.object({
   PUBLIC_URL: z.url({ protocol: /^https?$/ }).default('http://localhost:3000'),
   FRONT_DIR: z.string().default('./front'),
   DATABASE_PATH: z.string().default('./data/festivilar.db'),
+  MEDIA_DIR: optionalString, // par défaut : dossier media/ à côté de la base
 
   HELLOASSO_API_URL: z.url({ protocol: /^https$/ }).default('https://api.helloasso-sandbox.com'),
   HELLOASSO_CLIENT_ID: optionalString,
@@ -61,6 +63,11 @@ export function loadConfig(env = process.env) {
     publicOrigin: new URL(c.PUBLIC_URL).origin,
     frontDir: path.resolve(c.FRONT_DIR),
     databasePath: c.DATABASE_PATH === ':memory:' ? ':memory:' : path.resolve(c.DATABASE_PATH),
+    mediaDir: c.MEDIA_DIR
+      ? path.resolve(c.MEDIA_DIR)
+      : c.DATABASE_PATH === ':memory:'
+        ? path.join(os.tmpdir(), `festivilar-media-${process.pid}`)
+        : path.join(path.dirname(path.resolve(c.DATABASE_PATH)), 'media'),
     helloasso: Object.freeze({
       apiUrl,
       webUrl: isSandbox ? 'https://www.helloasso-sandbox.com' : 'https://www.helloasso.com',

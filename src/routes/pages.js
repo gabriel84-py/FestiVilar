@@ -10,7 +10,7 @@ const PAGES = {
   '/reservation': 'reservation.html',
 };
 
-export function pagesRouter(config) {
+export function pagesRouter(config, services) {
   const router = express.Router();
 
   router.get('/', (req, res) => res.redirect(302, '/home'));
@@ -28,8 +28,15 @@ export function pagesRouter(config) {
     }),
   );
 
+  // Pages rendues avec le contenu modifié dans l'admin
   for (const [route, file] of Object.entries(PAGES)) {
-    router.get(route, (req, res, next) => sendFrontFile(res, next, config, file));
+    const page = route.slice(1);
+    router.get(route, (req, res, next) => {
+      const html = services?.site.render(page);
+      if (html === null || html === undefined) return sendFrontFile(res, next, config, file);
+      res.set('Cache-Control', 'no-cache');
+      res.type('html').send(html);
+    });
   }
 
   return router;

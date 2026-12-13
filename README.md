@@ -180,7 +180,8 @@ Dockerfile · docker-compose.yml · Caddyfile
 |---|---|---|
 | GET | `/` | `302` → `/home` |
 | GET | `/billetterie`, `/billets` | `302` → `/reservation` (lien court pour les affiches) |
-| GET | `/home`, `/about`, `/reservation` | `front/<page>.html` |
+| GET | `/home`, `/about`, `/reservation` | `front/<page>.html`, avec le contenu modifié dans l'admin (rendu côté serveur) |
+| GET | `/media/*` | photos et vidéos envoyées depuis l'admin (`MEDIA_DIR`) |
 | GET | `/assets/*` | CSS / JS / images du front |
 | GET | autre | `404` → `front/404.html` |
 
@@ -191,7 +192,7 @@ Seules ces pages sont servies, aucun chemin fourni par l'utilisateur n'atteint l
 | Méthode | Route | Description |
 |---|---|---|
 | GET | `/api/health` | état du serveur et de la base (`503` si la base est KO) |
-| GET | `/api/content/:page` | blocs de contenu de `home` ou `about` |
+| GET | `/api/content/:page` | blocs de contenu de `home`, `about` ou `reservation` |
 | GET | `/api/featured` | **événement à la une** (la Winter Party jusqu'au 20/02/2027), ou `{ "event": null }` |
 | GET | `/api/events` | événements **publiés** |
 | GET | `/api/events/:slug` | détail, artistes et URL du widget HelloAsso |
@@ -215,7 +216,11 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 | POST | `/admin/api/events/:slug/purge` | anonymisation RGPD (`{ "confirm": "<slug>" }`) |
 | POST | `/admin/api/events/:slug/artists` | ajouter un artiste |
 | PUT, DELETE | `/admin/api/artists/:id` | modifier / retirer un artiste |
-| GET | `/admin/api/content/:page` | blocs d'une page |
+| GET | `/admin/api/site` | tout le contenu modifiable : schéma des pages, valeurs, valeurs d'origine |
+| PUT | `/admin/api/site/:page` | enregistrer `{ "values": { clé: valeur \| null } }` (`null` = retour au HTML d'origine) |
+| GET, POST | `/admin/api/media` | médiathèque / envoi d'un fichier (corps brut `image/*` ou `video/*`, nom dans `X-File-Name`) |
+| DELETE | `/admin/api/media/:id` | supprimer (refusé si le média est encore utilisé) |
+| GET | `/admin/api/content/:page` | blocs d'une page (ancienne API, toujours active) |
 | PUT, DELETE | `/admin/api/content/:page/:key` | créer ou modifier / supprimer un bloc |
 | GET | `/admin/api/webhooks` | 50 derniers webhooks reçus (debug) |
 
@@ -320,12 +325,19 @@ Rien d'obligatoire. Elles complètent le changement d'image sans toucher à la s
 - `ticketsSold` n'apparaît que si `PUBLIC_STATS=true`.
 - Le même format est renvoyé par `GET /api/events/:slug`.
 
-`GET /api/content/home` et `/api/content/about` : les textes éditables depuis l'admin. Chaque clé remplit l'élément `data-block="<clé>"` du front.
+**Contenu modifiable.** La liste complète est dans `src/lib/siteSchema.js` : c'est elle qui construit les formulaires de l'admin. Le back l'applique au HTML du front avant de l'envoyer (`src/lib/render.js`), toujours échappé :
 
-| Page | Clés |
+| Dans le HTML du front | Ce que le back remplace |
 |---|---|
-| `home` | `hero_kicker`, `hero_title`, `hero_subtitle`, `intro`, `cta_label`, `lineup_intro`, `booking_help`, `on_site`, `return_reminder`, `instagram` |
-| `about` | `title`, `tagline`, `story`, `story_long`, `history`, `organisation`, `contact` |
+| `data-block="<clé>"` | le texte de l'élément (valeur par défaut = le texte du HTML) |
+| `data-list="gallery"`, `about_gallery`, `stats`, `team` | les `<li>` de la liste (galerie, chiffres, équipe) |
+| chemins d'origine des médias (`/assets/img/hero-concert.webp`…) | le média choisi, partout dans la page (y compris le `preload`) |
+| `<video data-hero-video>` | ses `<source>` (vidéo du hero) |
+| `var(--banner, …)` dans le CSS | la photo des bandeaux À propos et Billetterie |
+| `<title>`, `<meta name="description">` | titre et description pour Google |
+| liens `instagram.com/festi.vilar` | le compte Instagram choisi |
+
+Pour rendre un nouveau texte modifiable : ajouter `data-block="ma_cle"` dans le HTML, puis le champ dans `siteSchema.js`. `GET /api/content/:page` renvoie toujours les blocs (le JS du front les réapplique).
 
 Le front remplit aussi, à partir de `/api/featured`, les éléments `data-event`, `data-date`, `data-date-long`, `data-hours`, `data-doors`, `data-venue`, `data-address`, `data-place`, `data-price`, `data-map`, `data-countdown`, `data-artists` et `data-cta`.
 
@@ -380,7 +392,8 @@ Sur `/admin/`, avec l'identifiant `ADMIN_USERNAME` et le mot de passe hashé dan
 
 - **Tableau de bord** : l'événement à la une en premier (la Winter Party), avec les personnes inscrites, J-x, les inscriptions des dernières 24 h et des 7 derniers jours, la jauge (taux de remplissage), un graphe des inscriptions par jour, puis commandes, montant, détail par tarif, état de la synchro, bouton de resynchro, liste des commandes avec les liens vers les billets, **export CSV de la liste d'entrée**.
 - **Événements** : création, modification (portes, début, fin, lieu, adresse, tarif, jauge, slug HelloAsso, publication), artistes, suppression, purge RGPD.
-- **Contenu** : édition des textes de `/home` et `/about`.
+- **Accueil, À propos et équipe, Billetterie** : tous les textes, la vidéo et les photos du hero, la galerie (ordre, taille, descriptions), les chiffres clés, l'équipe (ajouter, renommer, réordonner par glisser-déposer), les bandeaux, le compte Instagram, le titre et la description Google. Les modifications sont signalées en direct, s'enregistrent d'un coup (bouton ou ⌘S / Ctrl+S) et chaque champ peut revenir à sa valeur d'origine.
+- **Photos et vidéos** : envoi par glisser-déposer, avec indication de l'endroit où chaque média est utilisé. Les photos sont redimensionnées (2560 px max), converties en WebP et débarrassées de leurs métadonnées (EXIF, GPS). Pour les vidéos MP4, les boîtes de métadonnées sont mises à zéro, sans réencodage. HEIC et SVG refusés. Le type est vérifié sur le contenu du fichier.
 - **Webhooks** : derniers appels reçus et leurs erreurs.
 
 ---
@@ -428,6 +441,7 @@ Voir `.env.example`. Les valeurs sont validées au démarrage : si l'une est inv
 | `DOMAIN` | | domaine pour Caddy (`festivilar.fr`) |
 | `FRONT_DIR` | `./front` | dossier du front |
 | `DATABASE_PATH` | `./data/festivilar.db` | |
+| `MEDIA_DIR` | `media/` à côté de la base | photos et vidéos de l'admin (**à sauvegarder avec la base**) |
 | `HELLOASSO_API_URL` | sandbox | `https://api.helloasso.com` en prod |
 | `HELLOASSO_CLIENT_ID` / `_SECRET` / `_ORG_SLUG` | | les trois sont nécessaires pour activer la synchro |
 | `HELLOASSO_WEBHOOK_SECRET` | | vide = webhook désactivé (polling seul) |
