@@ -89,7 +89,7 @@ export const SITE = [
         fields: [
           { key: 'programme_title', type: 'text', label: 'Titre de la section', max: 60 },
           { key: 'lineup_intro', type: 'textarea', label: 'Texte de présentation', max: 1000 },
-          { key: 'programme_photo', type: 'image', label: 'Photo', default: '/assets/img/groupe-scene-bleu.webp', help: 'Format paysage.' },
+          { key: 'programme_photo', type: 'image', label: 'Photo', default: '/assets/img/foule-crepuscule.webp', help: 'Format paysage.' },
           { key: 'programme_caption', type: 'text', label: 'Légende de la photo', max: 120 },
         ],
       },
