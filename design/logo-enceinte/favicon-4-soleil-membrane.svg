@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#19120e"/>
+  <g transform="scale(0.8)">
+  <!-- Le soleil actuel dont le coeur devient une membrane d'enceinte -->
+  <circle r="25" fill="none" stroke="#fff1cd" stroke-width="12" stroke-dasharray="3.14 2.9015"/>
+  <circle r="13.5" fill="none" stroke="#fff1cd" stroke-width="3.5"/>
+  <circle r="5.5" fill="#fff1cd"/>
+  </g>
+</svg>
