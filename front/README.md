@@ -10,7 +10,16 @@ Jusqu'au 20 février 2027, il sert d'abord à **prendre les inscriptions pour la
 | `/about` | `about.html` | `/api/content/about` |
 | 404 | `404.html` | — |
 
-Le JS commun est `assets/site.js`. Les textes s'éditent dans l'admin du back (`/admin/` → Contenu) : chaque clé remplit l'élément `data-block="<clé>"`. Le contrat complet est dans le README du back, section « Contrat front / back ».
+Le JS commun est `assets/site.js`.
+
+**Médias** (`assets/`) :
+- `logo.svg` : le logo « égaliseur solaire » (les rayons du soleil sont des barres d'égaliseur autour d'un haut-parleur). `favicon.svg` est sa version onglet, sur une pastille encre lisible en mode clair comme en sombre.
+- `img/hero-concert.webp` (ordinateur) et `img/hero-concert-mobile.webp` (mobile) : les photos d'ouverture du FV1.
+- `img/hero-concert.webm` / `.mp4` : boucle vidéo de 10 s, muette, d'environ 3 Mo. Elle n'est chargée que sur grand écran, sans « réduire les animations » ni « économie de données ». Sinon, c'est la photo qui s'affiche.
+- `img/fv1-*.webp`, `final-sur-scene.webp`, `foule-crepuscule.webp` : les photos des galeries et des bandeaux.
+- Toutes les images sont en WebP, **sans métadonnées** (ni EXIF ni GPS).
+
+**Page À propos** : les blocs `title`, `tagline`, `story` (version courte), `story_long` et `history` (dans le dépliant « Le projet en détail »), `organisation` et `contact` s'éditent dans l'admin. Les chiffres clés et l'équipe sont écrits en dur dans `about.html`. Les textes s'éditent dans l'admin du back (`/admin/` → Contenu) : chaque clé remplit l'élément `data-block="<clé>"`. Le contrat complet est dans le README du back, section « Contrat front / back ».
 
 ## Direction artistique
 
@@ -25,7 +34,7 @@ Le JS commun est `assets/site.js`. Les textes s'éditent dans l'admin du back (`
 - **Typos** : Big Shoulders Display 900 (titres) et Saira Extra Condensed 700 (labels, boutons), auto-hébergées dans `assets/`.
 - **Couleurs** (variables de `site.css`) : encre `#19120e`, crème `#fff1cd`, orange feu `#fa6025` et rouge `#b52f08`, cohérentes avec la charte des affiches (orange FV `#E8471F`, jaune FV `#FFB81C`).
 
-### Décidé : remplacer l'image d'ouverture par une vraie photo du FestiVilar 1
+### Fait (branche `front-gab`) : vraie photo du FestiVilar 1 en ouverture
 
 C'est ce qui donne le plus le côté rave aujourd'hui : `desert.webp` montre une foule anonyme dans un désert poussiéreux qui marche vers un mur de son. **Ce seul changement fait environ 70 % du résultat.**
 

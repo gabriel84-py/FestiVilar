@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Le FestiVilar, le festival porté par les lycéens, et la Maison des Lycéens du lycée Jean Vilar qui l'organise.">
-  <title>À propos | FestiVilar</title>
-  <link rel="icon" href="/assets/sun.svg">
+  <meta name="description" content="Le FestiVilar, le festival des lycéens fait par des lycéens : plus de 500 spectateurs et une vingtaine de groupes pour sa première édition, porté par les MDL de Jean Vilar, Aubanel et Mistral.">
+  <title>À propos | FestiVilar, le festival des lycéens</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#19120e">
   <link rel="preload" href="/assets/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="module" src="/assets/site.js"></script>
@@ -13,7 +14,7 @@
 <body id="top" data-page="about">
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header>
-    <a class="logo" href="/home" aria-label="FestiVilar, accueil"><img src="/assets/sun.svg" width="46" height="46" alt="">FestiVilar</a>
+    <a class="logo" href="/home" aria-label="FestiVilar, accueil"><img src="/assets/logo.svg" width="46" height="46" alt="">FestiVilar</a>
     <button hidden type="button" aria-controls="menu" aria-expanded="false">Menu</button>
     <nav id="menu" aria-label="Navigation principale">
       <a href="/home#soiree">La soirée</a>
@@ -21,29 +22,82 @@
       <a href="/home#infos">Infos pratiques</a>
       <a href="/about" aria-current="page">À propos</a>
     </nav>
+    <a class="insta" data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram du FestiVilar, @festi.vilar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
     <a class="ticket" href="/reservation"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 2v4m0 2v3"/></svg>Billetterie</a>
   </header>
   <main id="contenu">
     <section class="booking">
-      <h1 data-block="title">À propos</h1>
+      <h1 data-block="title">À propos du FestiVilar</h1>
+      <p class="tagline" data-block="tagline">Le festival des lycéens, fait par des lycéens.</p>
     </section>
+
+    <section id="chiffres" aria-label="Le FestiVilar 1 en chiffres">
+      <ul class="stats">
+        <li><strong>500+</strong><span>spectateurs</span></li>
+        <li><strong>~20</strong><span>groupes et artistes</span></li>
+        <li><strong>20&#8239;000&nbsp;€</strong><span>investis dans la scène</span></li>
+        <li><strong>3</strong><span>lycées organisateurs</span></li>
+      </ul>
+      <p class="stats-note">Première édition, 30 mai 2026, lycée Jean Vilar, Villeneuve-lès-Avignon.</p>
+    </section>
+
     <section class="split" id="festival">
       <h2>Le festival</h2>
       <div>
-        <p data-block="story">Le FestiVilar est le festival porté par les lycéens.</p>
+        <p class="prose" data-block="story">Le FestiVilar est un vrai festival imaginé, financé et monté par des lycéens. Pour sa première édition, le 30 mai 2026 au lycée Jean Vilar, plus de 500 spectateurs ont découvert une vingtaine de groupes et d'artistes sur une grande scène, avec des ingés son professionnels, des danseurs et un village associatif. Notre ambition : offrir aux jeunes talents une scène à leur mesure, et à tous une belle soirée.</p>
+        <details class="more">
+          <summary>Le projet en détail</summary>
+          <p class="prose" data-block="story_long">Le FestiVilar, c'est un vrai festival imaginé, financé et monté par des élèves. Sa première édition a eu lieu le 30 mai 2026 sur le plateau sportif du lycée Jean Vilar, à Villeneuve-lès-Avignon.
+
+Ce soir-là, plus de 500 spectateurs étaient au rendez-vous. Sur une grande scène, avec des ingénieurs du son professionnels, une vingtaine de groupes et d'artistes se sont succédé : des concerts, des danseurs, et tout autour un village associatif avec Amnesty International, AIDES et d'autres associations engagées. Plus de 20 000 € ont été investis pour que la soirée soit à la hauteur de ceux qui la font vivre.
+
+Notre ambition est simple : offrir aux jeunes talents une vraie scène, dans des conditions professionnelles, devant leurs amis, leurs familles et tous ceux qui ont envie de les découvrir. Un festival ouvert à tous, organisé avec exigence, où l'on vient pour la musique et pour passer une belle soirée ensemble.
+
+En attendant la deuxième édition, la MDL's Winter Party du 20 février 2027 fait vivre le FestiVilar en plein hiver.</p>
+          <h3>Dix éditions avant de voir plus grand.</h3>
+          <p class="prose" data-block="history">Avant le FestiVilar, il y avait le VMP : une scène que la MDL du lycée Jean Vilar ouvrait chaque année à ses musiciens. Dix éditions plus tard, on a eu envie d'aller plus loin : inviter les autres lycées, monter une vraie scène et en faire un festival.</p>
+        </details>
       </div>
     </section>
-    <section class="split" id="infos">
-      <h2>Qui organise ?</h2>
+
+    <ul class="gallery strip" aria-label="Le FestiVilar 1 en images">
+      <li><img src="/assets/img/fv1-chanteuse.webp" width="1100" height="825" loading="lazy" alt="Une chanteuse aux cheveux rouges sur scène"></li>
+      <li><img src="/assets/img/nuit-foule-eclat.webp" width="1100" height="825" loading="lazy" alt="La foule face à la scène à la tombée de la nuit, éclat de lumière"></li>
+      <li><img src="/assets/img/nuit-scene-lune.webp" width="1100" height="825" loading="lazy" alt="La scène illuminée en violet en pleine nuit, sous la lune, le public qui danse"></li>
+    </ul>
+
+    <section class="split" id="organisation">
+      <h2>Qui organise&nbsp;?</h2>
       <div>
-        <p data-block="organisation">Organisé par la Maison des Lycéens (MDL) du lycée Jean Vilar, sous la bannière FestiVilar.</p>
-        <p data-block="contact">Instagram : @festi.vilar</p>
-        <a class="ticket" href="/reservation">Réserver pour la Winter Party ↗</a>
+        <p class="prose" data-block="organisation">Le FestiVilar est porté par les Maisons des Lycéens (MDL) de trois lycées : Jean Vilar à Villeneuve-lès-Avignon, Théodore Aubanel et Frédéric Mistral à Avignon. Chaque MDL est une association loi 1901 gérée par des élèves. La MDL de Jean Vilar pilote le projet et en assure l'essentiel de l'organisation.</p>
+      </div>
+    </section>
+
+    <section id="equipe" aria-labelledby="equipe-titre">
+      <h2 id="equipe-titre">Derrière la scène</h2>
+      <ul class="team">
+        <li><h3>Sarah</h3><p class="role">Coordination générale</p><p>Elle tient le cap : planning, partenaires, équipes. Elle fait avancer tout le monde dans la même direction.</p></li>
+        <li><h3>Raphaël et Anaïs</h3><p class="role">Programmation et groupes</p><p>Ils repèrent les groupes, construisent le programme et font le lien entre les musiciens et la technique.</p></li>
+        <li><h3>Mathis et Gauthier</h3><p class="role">Finances et subventions</p><p>Budget, subventions, partenaires : ils trouvent l'argent et veillent à ce que chaque euro serve le festival.</p></li>
+        <li><h3>Timothé et Vic</h3><p class="role">Direction artistique</p><p>Affiches, visuels, identité : tout ce que vous voyez du FestiVilar passe par eux.</p></li>
+        <li><h3>Gabriel et Gaspard</h3><p class="role">Site et billetterie</p><p>Ils ont conçu et développé ce site, de la page d'accueil jusqu'à votre billet.</p></li>
+        <li class="all"><h3>Les MDL et leurs bénévoles</h3><p class="role">Tout le reste</p><p>Montage, accueil, buvette, sécurité, rangement : sans eux, il n'y aurait pas de festival. Merci à chacun.</p></li>
+      </ul>
+    </section>
+
+    <section class="split" id="contact">
+      <h2>On se parle&nbsp;?</h2>
+      <div>
+        <p class="prose" data-block="contact">Une question, une envie de jouer ou de nous rejoindre comme bénévole ? Écris-nous sur Instagram : @festi.vilar</p>
+        <div class="actions">
+          <a class="ticket" data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer">@festi.vilar ↗</a>
+          <a class="ticket alt" href="/reservation">Réserver pour la Winter Party</a>
+        </div>
       </div>
     </section>
   </main>
   <footer>
-    <a class="logo" href="/home"><img src="/assets/sun.svg" width="40" height="40" alt="">FestiVilar</a>
+    <a class="logo" href="/home"><img src="/assets/logo.svg" width="40" height="40" alt="">FestiVilar</a>
     <span class="links">
       <a href="/about">À propos</a>
       <a data-instagram href="https://www.instagram.com/festi.vilar/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
