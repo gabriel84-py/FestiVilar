@@ -237,7 +237,23 @@ function heroVideo() {
     s.src = s.dataset.src
   })
   if (!video.querySelector('source[src]')) return video.remove()
-  video.addEventListener('playing', () => video.classList.add('on'), { once: true })
+  // Anti-saccades : la vidéo joue d'abord cachée derrière la photo et n'apparaît qu'avec
+  // 3 s d'avance en mémoire (ou le fichier entier). Si le réseau cale, retour à la photo.
+  const ahead = () => {
+    const b = video.buffered
+    return b.length ? b.end(b.length - 1) - video.currentTime : 0
+  }
+  const reveal = () => {
+    if (!video.paused && (video.readyState === 4 || ahead() > 3)) video.classList.add('on')
+  }
+  let stall
+  video.addEventListener('timeupdate', reveal)
+  video.addEventListener('canplaythrough', reveal)
+  video.addEventListener('playing', () => { clearTimeout(stall); reveal() })
+  video.addEventListener('waiting', () => {
+    clearTimeout(stall)
+    stall = setTimeout(() => video.classList.remove('on'), 300)
+  })
   const start = () => video.play().catch(err => {
     // Lecture refusée (économie d'énergie) : on garde la photo
     if (err.name === 'NotAllowedError') { observer.disconnect(); video.remove() }
