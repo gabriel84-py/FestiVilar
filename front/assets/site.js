@@ -210,8 +210,8 @@ function booking(ev) {
   form.removeAttribute('aria-busy')
 }
 
-async function featured() {
-  const { event: ev } = await get('featured')
+async function featured(request) {
+  const { event: ev } = await request
   if (ev && page !== 'about') event(ev)
   if (!ev && form) document.querySelector('.booking').querySelectorAll('h2, p').forEach(node => { node.hidden = true })
   booking(ev)
@@ -277,6 +277,10 @@ function heroVideo() {
 // Le contenu d'abord, puis l'événement : « Billetterie fermée » doit avoir le dernier mot sur les boutons.
 async function start() {
   heroVideo()
+  // Les deux requêtes partent en même temps (un aller-retour réseau de moins) ;
+  // l'événement est appliqué après le contenu pour garder le dernier mot sur les boutons.
+  const request = page === '404' ? null : get('featured')
+  request?.catch(() => {})
   if (page === 'home' || page === 'about') await content(page).catch(console.warn)
   const story = document.querySelector('[data-block=story_long]')
   if (story) {
@@ -288,7 +292,7 @@ async function start() {
   }
   if (page === '404') return
   try {
-    await featured()
+    await featured(request)
   } catch (error) {
     console.warn(error)
     unavailable('Billetterie indisponible', 'Impossible de charger la billetterie. Réessaie dans quelques instants.')
