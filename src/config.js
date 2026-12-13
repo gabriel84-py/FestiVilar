@@ -18,6 +18,7 @@ const bool = z
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  HOST: optionalString, // ex. 127.0.0.1 derrière un reverse proxy ; vide = toutes les interfaces
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   PUBLIC_URL: z.url({ protocol: /^https?$/ }).default('http://localhost:3000'),
   FRONT_DIR: z.string().default('./front'),
@@ -59,6 +60,7 @@ export function loadConfig(env = process.env) {
     env: c.NODE_ENV,
     isProd: c.NODE_ENV === 'production',
     port: c.PORT,
+    host: c.HOST,
     logLevel: c.LOG_LEVEL,
     publicOrigin: new URL(c.PUBLIC_URL).origin,
     frontDir: path.resolve(c.FRONT_DIR),
