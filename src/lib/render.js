@@ -120,7 +120,13 @@ export function renderPage(html, page, values, { instagram, credits } = {}) {
       case 'image':
         if (v === f.default) break;
         if (f.cssVar) styles.push(`${f.cssVar}:url("${esc(v)}")`);
-        else out = out.replaceAll(`"${f.default}"`, `"${esc(v)}"`);
+        else {
+          // Les variantes allégées (srcset) de la photo d'origine ne doivent pas reprendre le dessus
+          const base = reEsc(f.default.replace(/\.\w+$/, ''));
+          out = out
+            .replace(new RegExp(`\\ssrcset="[^"]*${base}-\\d+\\.\\w+[^"]*"`, 'g'), '')
+            .replaceAll(`"${f.default}"`, `"${esc(v)}"`);
+        }
         break;
       case 'video':
         break; // traité après la boucle (sources portrait + paysage)
