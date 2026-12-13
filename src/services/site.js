@@ -52,7 +52,7 @@ export function createSiteService({ db, config, repos }) {
   function render(page) {
     const html = template(page);
     if (html === null) return null;
-    return renderPage(html, page, stored(page), { instagram: instagram() });
+    return renderPage(html, page, stored(page), { instagram: instagram(), credits: stored('home').photo_credits });
   }
 
   // Pour l'admin : schéma + valeurs affichées + valeurs d'origine

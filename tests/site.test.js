@@ -13,7 +13,7 @@ const HOME = `<!doctype html><html><head><title>Titre d'origine</title>
 <body data-page="home">
 <a data-instagram href="https://www.instagram.com/festi.vilar/" aria-label="Instagram @festi.vilar">x</a>
 <img class="scene" src="/assets/img/hero-concert.webp" alt="">
-<video data-hero-video muted><source data-src="/assets/img/hero-concert.webm" type="video/webm"><source data-src="/assets/img/hero-concert.mp4" type="video/mp4"></video>
+<video data-hero-video muted><source data-src="/assets/img/hero-concert-mobile.webm" data-media="(orientation: portrait)" type="video/webm"><source data-src="/assets/img/hero-concert-mobile.mp4" data-media="(orientation: portrait)" type="video/mp4"><source data-src="/assets/img/hero-concert.webm" data-media="(orientation: landscape)" type="video/webm"><source data-src="/assets/img/hero-concert.mp4" data-media="(orientation: landscape)" type="video/mp4"></video>
 <h1 data-block="hero_title">MDL's Winter Party</h1>
 <p data-block="intro">Texte d'origine</p>
 <ul class="gallery" data-list="gallery"><li><img src="/assets/img/a.webp" alt="a"></li></ul>
@@ -112,7 +112,8 @@ test('vidéo et photo du hero remplacées partout, bandeau en variable CSS', () 
   withCtx(async (ctx, agent) => {
     await agent.put('/admin/api/site/home').send({ values: { hero_video: '/media/abc.mp4', hero_image: '/media/def.webp' } });
     const html = (await request(ctx.app).get('/home')).text;
-    assert.match(html, /<source data-src="\/media\/abc\.mp4" type="video\/mp4">/);
+    assert.match(html, /<source data-src="\/media\/abc\.mp4" data-media="\(orientation: landscape\)" type="video\/mp4">/);
+    assert.match(html, /<source data-src="\/assets\/img\/hero-concert-mobile\.mp4" data-media="\(orientation: portrait\)"/);
     assert.doesNotMatch(html, /hero-concert\.(webm|mp4|webp)"/);
     assert.equal(html.match(/\/media\/def\.webp/g).length, 2);
     fs.writeFileSync(path.join(ctx.frontDir, 'reservation.html'), '<html><head></head><body data-page="reservation"><h1 data-block="title">Billetterie</h1></body></html>');
@@ -195,4 +196,15 @@ test('média utilisé : suppression refusée tant qu’il est sur le site', () =
     await agent.put('/admin/api/site/home').send({ values: { hero_image: null } });
     assert.equal((await agent.delete(`/admin/api/media/${up.body.id}`)).status, 204);
     assert.equal((await request(ctx.app).get(up.body.url)).status, 404);
+  }));
+
+test('crédits photo : définis sur l’accueil, rendus en liens Instagram sur les autres pages', () =>
+  withCtx(async (ctx, agent) => {
+    fs.writeFileSync(path.join(ctx.frontDir, 'about.html'), '<html><head></head><body data-page="about"><p>Photos : <span data-list="photo_credits">x</span></p></body></html>');
+    const res = await agent.put('/admin/api/site/home').send({ values: { photo_credits: [{ handle: '@a.b' }, { handle: '@c_d' }, { handle: '@e' }] } });
+    assert.equal(res.status, 200);
+    const html = (await request(ctx.app).get('/about')).text;
+    assert.match(html, /instagram\.com\/a\.b\/[^>]*>@a\.b<\/a>, <a[^>]*>@c_d<\/a> et <a[^>]*>@e<\/a>/);
+    const bad = await agent.put('/admin/api/site/home').send({ values: { photo_credits: [{ handle: 'javascript:alert(1)' }] } });
+    assert.equal(bad.status, 400);
   }));
