@@ -180,7 +180,7 @@ small {display:block;max-width:76ch;margin-top:24px;font-size:16px}
 .more h3 {font-size:clamp(30px,3vw,60px);margin:36px 0 14px}
 #organisation {background:var(--paper);color:var(--ink)}
 #organisation h2 {color:var(--sky)}
-#equipe {background:linear-gradient(#19120eeb,#19120ed9),url(img/buvette-coucher.webp) center/cover}
+#equipe {background:linear-gradient(#19120ed6,#19120ecc),url(img/buvette-coucher.webp) center/cover}
 #equipe h2 {color:var(--fire);margin-bottom:clamp(32px,4vw,72px)}
 .team {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 4vw}
 .team li {border-top:2px solid var(--fire);padding-top:20px}
