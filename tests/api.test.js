@@ -145,5 +145,5 @@ test('le seed fournit tous les blocs de contenu utilisés par le front', () =>
       assert.ok(home.includes(k), `bloc home.${k} manquant`);
     }
     const about = await keys('about');
-    for (const k of ['title', 'story', 'organisation', 'contact']) assert.ok(about.includes(k), `bloc about.${k} manquant`);
+    for (const k of ['title', 'tagline', 'story', 'story_long', 'history', 'organisation', 'contact']) assert.ok(about.includes(k), `bloc about.${k} manquant`);
   }));

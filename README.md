@@ -144,7 +144,7 @@ src/
 ├── db/
 │   ├── index.js              # connexion SQLite (WAL, foreign keys)
 │   ├── migrate.js            # runner de migrations transactionnel
-│   ├── migrations/           # 001_init, 002_sync_admin, 003_winter_party
+│   ├── migrations/           # 001_init … 005_about
 │   ├── repos.js              # toutes les requêtes SQL + sérialisation
 │   └── seed.js               # event teasing + contenu initial (idempotent)
 ├── services/
@@ -325,7 +325,7 @@ Rien d'obligatoire. Elles complètent le changement d'image sans toucher à la s
 | Page | Clés |
 |---|---|
 | `home` | `hero_kicker`, `hero_title`, `hero_subtitle`, `intro`, `cta_label`, `lineup_intro`, `booking_help`, `on_site`, `return_reminder`, `instagram` |
-| `about` | `title`, `story`, `organisation`, `contact` |
+| `about` | `title`, `tagline`, `story`, `story_long`, `history`, `organisation`, `contact` |
 
 Le front remplit aussi, à partir de `/api/featured`, les éléments `data-event`, `data-date`, `data-date-long`, `data-hours`, `data-doors`, `data-venue`, `data-address`, `data-place`, `data-price`, `data-map`, `data-countdown`, `data-artists` et `data-cta`.
 

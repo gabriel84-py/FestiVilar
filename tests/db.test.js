@@ -83,6 +83,21 @@ test('migration 003 : l\'ancien event provisoire devient la Winter Party', () =>
   assert.equal(val('intro'), 'texte perso'); // texte modifié : on n'y touche pas
 });
 
+test('migration 005 : textes À propos mis à jour seulement s\'ils sont d\'origine', () => {
+  const db = openDb(':memory:');
+  const dir = new URL('../src/db/migrations/', import.meta.url).pathname;
+  const before = fs.mkdtempSync(path.join(os.tmpdir(), 'fv-mig5-'));
+  for (const f of ['001_init.sql', '002_sync_admin.sql', '003_winter_party.sql', '004_front_content.sql']) fs.copyFileSync(path.join(dir, f), path.join(before, f));
+  migrate(db, { dir: before });
+  db.prepare("INSERT INTO content_blocks (page, key, value) VALUES ('about', 'story', ?), ('about', 'organisation', 'texte de l''admin')")
+    .run("Le FestiVilar est le festival porté par les lycéens. La MDL's Winter Party le fait vivre entre deux éditions : une soirée conviviale où les groupes lycéens jouent devant leurs amis, leurs familles et le public local.");
+  migrate(db, { dir });
+  fs.rmSync(before, { recursive: true, force: true });
+  const val = (key) => db.prepare("SELECT value FROM content_blocks WHERE page='about' AND key=?").pluck().get(key);
+  assert.match(val('story'), /imaginé, financé et monté par des lycéens/);
+  assert.equal(val('organisation'), 'texte de l\'admin');
+});
+
 test('suppression d\'une commande -> billets supprimés (cascade)', () => {
   const db = freshDb();
   seed(db);
