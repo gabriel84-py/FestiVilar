@@ -40,7 +40,6 @@ nav a:hover,footer a:hover {text-decoration:underline;text-underline-offset:6px}
 @media(hover:hover){
   .ticket:hover {background:var(--paper);color:var(--ink);transform:rotate(-2deg)}
   #infos .ticket:hover {background:var(--fire)}
-  .title .cta:hover {background:var(--paper);color:var(--ink);transform:translateY(-2px)}
   .logo:hover img {transform:rotate(12deg)}
 }
 .ticket:active {transform:scale(.97)}
@@ -63,7 +62,7 @@ video.scene.on {opacity:1}
 h1,h2,h3 {font:900 clamp(52px,8vw,160px)/.98 var(--display);text-transform:uppercase;margin:0;letter-spacing:-.012em;text-wrap:balance;min-width:0;overflow-wrap:break-word}
 .title h1 {font-size:min(12vw,18svh);line-height:.96}
 .title h1.long {font-size:min(8vw,11svh)}
-.title .cta {margin:clamp(24px,4svh,48px) auto 0;max-width:100%;background:var(--fire);color:var(--ink);font-size:clamp(24px,2vw,36px);padding:16px 32px}
+.title :where(.cta) {margin:clamp(24px,4svh,48px) auto 0;max-width:100%;background:var(--fire);color:var(--ink);font-size:clamp(24px,2vw,36px);padding:16px 32px}
 .base {width:100%;font-size:clamp(22px,1.8vw,36px)}
 .base>span {max-width:42%}
 .base svg {width:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75}
@@ -139,6 +138,8 @@ header a,header button {white-space:nowrap}
 figcaption {margin-top:12px;font:700 clamp(19px,1.4vw,22px)/1.2 var(--label)}
 .tagline {font:700 clamp(24px,2.4vw,46px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.02em;color:var(--sun);max-width:none;margin:0}
 .form a {text-decoration:underline;text-underline-offset:4px}
+/* Réserver la place du widget dès le premier rendu. */
+.form[aria-busy=true] .booking-head {margin-bottom:max(750px,85svh)}
 iframe {box-sizing:content-box;display:block;width:100%;height:max(750px,85svh);border:none;background:var(--paper);border-bottom:4px solid var(--ink)}
 small {display:block;max-width:76ch;margin-top:24px;font-size:16px}
 /* FestiVilar #1 en images */
@@ -236,7 +237,8 @@ small {display:block;max-width:76ch;margin-top:24px;font-size:16px}
   .team {grid-template-columns:1fr}
   .booking h1 {font-size:14vw}
   .booking p {font-size:17px}
-  .booking-head {padding:16px;gap:4px}
+  .booking-head {flex-direction:column;align-items:flex-start;padding:16px;gap:4px}
+  .booking-head p {min-height:36px}
   section.form {padding-inline:12px}
   .stats strong {font-size:min(11vw,64px)}
   .stats li:first-child {padding:12px}

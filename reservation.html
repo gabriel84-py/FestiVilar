@@ -8,8 +8,9 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#19120e">
   <link rel="preload" href="/assets/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <script type="module" src="/assets/site.js"></script>
+  <link rel="preload" href="/assets/saira-extra-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <script type="module" src="/assets/site.js?v=4"></script>
 </head>
 <body id="top" data-page="reservation">
   <a class="skip" href="#contenu">Aller au contenu</a>
@@ -32,10 +33,10 @@
       <p><span data-date>Samedi 20 février 2027 · 19h</span><span data-place>Salle des fêtes Eugène Lacroix, Aramon</span></p>
       <p data-price>3 € l'entrée</p>
     </section>
-    <section class="form" aria-label="Réservation">
+    <section class="form" aria-busy="true" aria-label="Réservation">
       <div class="booking-head">
-        <h2 aria-live="polite">Chargement de la billetterie…</h2>
-        <p>La réservation se fait sur HelloAsso, la plateforme de paiement de la Maison des Lycéens.</p>
+        <h2 aria-live="polite">Chargement…</h2>
+        <p>Billetterie HelloAsso</p>
       </div>
       <small data-block="privacy">La Maison des Lycéens du lycée Jean Vilar (organisatrice) utilise les noms et adresses e-mail transmis par HelloAsso uniquement pour gérer les entrées de la soirée et te contacter à son sujet. Ces données ne sont conservées que le temps nécessaire à l'organisation.</small>
     </section>

@@ -165,6 +165,7 @@ function artists(list) {
 const form = document.querySelector('.form')
 
 function unavailable(title, message) {
+  form?.removeAttribute('aria-busy')
   fill('[data-cta]', title)
   fill('.form h2', title)
   fill('.form p', message)
@@ -206,6 +207,7 @@ function booking(ev) {
     if (Number.isFinite(height) && height > 200 && height < 10000) frame.style.height = Math.ceil(height) + 'px'
   })
   form.querySelector('small').before(frame)
+  form.removeAttribute('aria-busy')
 }
 
 async function featured() {
@@ -235,16 +237,24 @@ function heroVideo() {
     s.src = s.dataset.src
   })
   if (!video.querySelector('source[src]')) return video.remove()
-  video.preload = 'auto'
   video.addEventListener('playing', () => video.classList.add('on'), { once: true })
-  video.load()
   const start = () => video.play().catch(err => {
     // Lecture refusée (économie d'énergie) : on garde la photo
-    if (err.name === 'NotAllowedError') video.remove()
+    if (err.name === 'NotAllowedError') { observer.disconnect(); video.remove() }
   })
-  start()
+  let visible = false
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    if (!visible) return video.pause()
+    if (video.preload === 'none') {
+      video.preload = 'auto'
+      video.load()
+    }
+    start()
+  })
+  observer.observe(video)
   // Safari peut mettre la lecture en pause tant que les données ne sont pas là : on relance
-  video.addEventListener('canplay', () => { if (video.paused) start() }, { once: true })
+  video.addEventListener('canplay', () => { if (visible && video.paused) start() }, { once: true })
 }
 
 // ---------- Démarrage ----------
