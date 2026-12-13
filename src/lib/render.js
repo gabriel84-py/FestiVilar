@@ -14,7 +14,7 @@ const blockRe = (key) =>
   new RegExp(`(<([a-z][a-z0-9]*)\\b[^>]*\\sdata-block="${reEsc(key)}"[^>]*>)([\\s\\S]*?)(</\\2>)`, 'gi');
 
 const listRe = (key) =>
-  new RegExp(`(<(ul|ol|div)\\b[^>]*\\sdata-list="${reEsc(key)}"[^>]*>)([\\s\\S]*?)(</\\2>)`, 'i');
+  new RegExp(`(<(ul|ol|div|span)\\b[^>]*\\sdata-list="${reEsc(key)}"[^>]*>)([\\s\\S]*?)(</\\2>)`, 'i');
 
 const TITLE_RE = /(<title>)([\s\S]*?)(<\/title>)/i;
 const DESC_RE = /(<meta\s+name="description"\s+content=")([^"]*)(")/i;
@@ -68,6 +68,14 @@ const LISTS = {
     items
       .map((it) => `<li><img src="${esc(it.src)}"${dims(it)} loading="lazy" alt="${esc(it.alt ?? '')}"></li>`)
       .join('\n      '),
+  photo_credits: (items) =>
+    items
+      .map((it) => {
+        const h = it.handle.replace(/^@/, '');
+        return `<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener noreferrer">@${esc(h)}</a>`;
+      })
+      .join(items.length > 1 ? ', ' : '')
+      .replace(/, (?=[^,]*$)/, ' et '),
   stats: (items) =>
     items.map((it) => `<li><strong>${esc(it.value)}</strong><span>${esc(it.label)}</span></li>`).join('\n        '),
   team: (items) =>
@@ -85,7 +93,7 @@ const LISTS = {
 // ---------- Rendu ----------
 
 // values : { clé: valeur décodée } de la page ; instagram : handle sans @
-export function renderPage(html, page, values, { instagram } = {}) {
+export function renderPage(html, page, values, { instagram, credits } = {}) {
   let out = html;
 
   if (instagram && instagram !== DEFAULT_INSTAGRAM) {
@@ -116,18 +124,31 @@ export function renderPage(html, page, values, { instagram } = {}) {
         else out = out.replaceAll(`"${f.default}"`, `"${esc(v)}"`);
         break;
       case 'video':
-        if (v === f.default) break;
-        out = out.replace(/(<video\b[^>]*\sdata-hero-video[^>]*>)([\s\S]*?)(<\/video>)/i, (_, open, _inner, close) => {
-          const type = /\.webm$/i.test(v) ? 'video/webm' : 'video/mp4';
-          return `${open}\n        <source data-src="${esc(v)}" type="${type}">\n      ${close}`;
-        });
-        break;
+        break; // traité après la boucle (sources portrait + paysage)
       case 'list':
         if (LISTS[f.key] && Array.isArray(v)) {
           out = out.replace(listRe(f.key), (_, open, _tag, _inner, close) => `${open}\n        ${LISTS[f.key](v)}\n      ${close}`);
         }
         break;
     }
+  }
+
+  // Crédits photo : définis sur l'accueil, affichés sur toutes les pages
+  if (page !== 'home' && Array.isArray(credits)) {
+    out = out.replace(listRe('photo_credits'), (_, open, _tag, _inner, close) => open + LISTS.photo_credits(credits) + close);
+  }
+
+  // Vidéo du hero : une source par format (portrait / paysage), choisie par le JS du front
+  const videos = fieldsOf(page).filter((f) => f.type === 'video');
+  if (videos.some((f) => values[f.key] && values[f.key] !== f.default)) {
+    const sources = videos.flatMap((f) => {
+      const v = values[f.key] || f.default;
+      const media = f.slot ? ` data-media="(orientation: ${f.slot})"` : '';
+      const files = v === f.default ? [v.replace(/\.mp4$/, '.webm'), v] : [v];
+      return files.map((file) => `<source data-src="${esc(file)}"${media} type="${/\.webm$/i.test(file) ? 'video/webm' : 'video/mp4'}">`);
+    });
+    out = out.replace(/(<video\b[^>]*\sdata-hero-video[^>]*>)([\s\S]*?)(<\/video>)/i, (_, open, _inner, close) =>
+      `${open}\n        ${sources.join('\n        ')}\n      ${close}`);
   }
 
   if (styles.length) out = out.replace('</head>', `  <style>body[data-page]{${styles.join(';')}}</style>\n</head>`);

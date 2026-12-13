@@ -65,9 +65,10 @@ export const SITE = [
         fields: [
           { key: 'hero_kicker', type: 'text', label: 'Petit texte au-dessus du titre', max: 80 },
           { key: 'hero_title', type: 'text', label: 'Grand titre', max: 80, help: 'Court et percutant : il est affiché en très grand.' },
-          { key: 'hero_video', type: 'video', label: 'Vidéo de fond (ordinateur)', default: '/assets/img/hero-concert.mp4', help: 'MP4 muet de 15 à 30 s, en boucle, idéalement moins de 8 Mo. Sur mobile, on affiche la photo (plus léger).' },
-          { key: 'hero_image', type: 'image', label: 'Photo de fond (ordinateur)', default: '/assets/img/hero-concert.webp', help: 'Affichée le temps que la vidéo charge. Format paysage.' },
-          { key: 'hero_image_mobile', type: 'image', label: 'Photo de fond (mobile)', default: '/assets/img/hero-concert-mobile.webp', help: 'Format portrait.' },
+          { key: 'hero_video', type: 'video', slot: 'landscape', label: 'Vidéo de fond (ordinateur, format paysage)', default: '/assets/img/hero-concert.mp4', help: 'MP4 muet 1280×720, 15 à 30 s, en boucle, idéalement moins de 6 Mo.' },
+          { key: 'hero_video_mobile', type: 'video', slot: 'portrait', label: 'Vidéo de fond (téléphone, format vertical)', default: '/assets/img/hero-concert-mobile.mp4', help: 'MP4 muet vertical 540×960, idéalement moins de 3 Mo. Si la connexion est lente, le téléphone garde la photo.' },
+          { key: 'hero_image', type: 'image', label: 'Photo de fond (ordinateur)', default: '/assets/img/hero-concert.webp', help: 'Affichée pendant le chargement de la vidéo, ou à sa place si la connexion est lente. Format paysage.' },
+          { key: 'hero_image_mobile', type: 'image', label: 'Photo de fond (téléphone)', default: '/assets/img/hero-concert-mobile.webp', help: 'Même rôle, format portrait.' },
           { key: 'hero_insta_label', type: 'text', label: 'Bouton Instagram', max: 60 },
           { key: 'instagram', type: 'text', label: 'Compte Instagram (tout le site)', max: 31, pattern: '^@[\\w.]{1,30}$', help: 'Avec le @, par exemple @festi.vilar. Tous les liens Instagram du site pointent vers ce compte.' },
         ],
@@ -99,6 +100,18 @@ export const SITE = [
           { key: 'fv_subtitle', type: 'text', label: 'Accroche', max: 160 },
           { key: 'fv_text', type: 'textarea', label: 'Texte', max: 1000 },
           { key: 'fv_link', type: 'text', label: 'Lien vers la page À propos', max: 60 },
+          {
+            key: 'photo_credits',
+            type: 'list',
+            label: 'Crédits photo',
+            help: 'Les comptes Instagram des photographes, affichés sous les galeries (accueil et À propos).',
+            itemLabel: 'photographe',
+            max: 6,
+            item: {
+              handle: { type: 'text', label: 'Compte Instagram (avec le @)', max: 31, pattern: '^@[\\w.]{1,30}$' },
+            },
+            default: [{ handle: '@nina.ealg' }, { handle: '@studio_rossignolofficiel' }],
+          },
           {
             key: 'gallery',
             type: 'list',
@@ -283,7 +296,11 @@ function itemSchema(spec) {
     if (f.type === 'image') shape[name] = mediaPath;
     else if (f.type === 'bool') shape[name] = z.boolean().optional().default(false);
     else if (f.type === 'choice') shape[name] = z.enum(Object.keys(f.options));
-    else shape[name] = z.string().trim().max(f.max ?? 500);
+    else {
+      let t = z.string().trim().max(f.max ?? 500);
+      if (f.pattern) t = t.regex(new RegExp(f.pattern), 'format invalide (ex. @compte)');
+      shape[name] = t;
+    }
   }
   if (spec.src) {
     shape.w = z.number().int().min(1).max(20000).optional();
