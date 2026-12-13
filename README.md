@@ -229,33 +229,42 @@ L'interface est sur `/admin/`. L'API est sur `/admin/api/*` et demande une sessi
 
 ## Direction artistique (front)
 
-> **Règle d'or : nos typos, notre mood. Leur niveau de finition.** Le site doit être *très beau*. On s'inspire de deux sites qu'on aime pour la mise en scène, sans jamais copier leurs polices, leurs couleurs ni leurs images.
+> **Règle d'or : nos typos, notre mood, leur niveau de finition.** Le site doit être *très beau*. On s'inspire de deux sites qu'on aime pour la mise en scène, sans jamais copier leurs polices, leurs couleurs ni leurs images.
+>
+> **On est un concert, pas une rave.**
 
 ### Notre identité (non négociable)
 
-- **Symbole du FestiVilar : le mur d'enceintes géantes** (référence : le film *Sirāt* d'Oliver Laxe). C'est l'image d'ouverture du site (`front/assets/desert.webp`) et le fil rouge visuel : il doit apparaître sur chaque page importante.
-- **Mood** : désert, poussière, grain, soleil bas, typographie géante (inspiration *Sirāt* et *Mad Max*).
-- **Typos du site** : Big Shoulders Display 900 (titres) et Saira Extra Condensed 700 (labels, boutons), déjà auto-hébergées dans `front/assets/`. Pour les affiches, la fiche `mdlwinterparty.md` cite Druk, Saira et Futura.
-- **Couleurs** : encre `#19120e`, crème `#fff1cd`, orange feu `#fa6025`, rouge ciel `#b52f08` (variables CSS de `site.css`), cohérentes avec la charte des affiches (orange FV `#E8471F`, jaune FV `#FFB81C`).
+- **Symbole du FestiVilar : le mur d'enceintes géantes**, repris de *Sirāt* (Oliver Laxe). On garde **l'objet**, pas l'univers du film : ni désert post-apocalyptique, ni teknival, ni foule de silhouettes façon rave.
+- **Mood** : la fiche `mdlwinterparty.md` le dit, « un concert, pas une rave ». C'est une soirée **conviviale et chaleureuse, un peu décalée**, une ambiance de festival d'hiver. Des groupes de lycéens jouent en live sur une vraie scène, devant leurs amis, leurs familles et le public local.
+- **À éviter** :
+  - l'ambiance sombre ou inquiétante ;
+  - le désert et la poussière en décor principal ;
+  - les codes techno/club (DJ, stroboscopes, rave).
+- **Typos du site** : Big Shoulders Display 900 (titres) et Saira Extra Condensed 700 (labels, boutons), déjà auto-hébergées dans `front/assets/`.
+- **Couleurs** : encre `#19120e`, crème `#fff1cd`, orange feu `#fa6025`, rouge `#b52f08` (variables CSS de `site.css`), cohérentes avec la charte des affiches (orange FV `#E8471F`, jaune FV `#FFB81C`). Ce sont des couleurs chaudes, mais au service d'une soirée conviviale, pas d'un désert.
+
+> ⚠️ **Le front actuel est jugé trop « rave »** : l'image d'ouverture `desert.webp` montre une foule dans le désert devant un mur de son. Il faut garder les enceintes et changer le décor (voir les pistes ci-dessous).
 
 ### Inspirations
 
 | Site | Ce qu'on aime | Ce qu'on en tire chez nous |
 |---|---|---|
-| [wildeweide.nl](https://wildeweide.nl) | Univers ludique et assumé : objets détourés qui flottent sur la page, curseur personnalisé, header avec la date à gauche, le nom au centre et un bouton « Kaarten » en pastille toujours visible, hero vidéo plein écran, ton joueur et chaleureux, cartes line-up (rôle, origine, bio drôle, liens d'écoute). | **Nos** objets détourés : enceintes, soleil, dunes, câbles jack, qui flottent ou défilent au scroll. Curseur en forme de petite enceinte (desktop seulement). Bouton Billetterie toujours visible. Cartes de groupes : lycée, style, bio courte, lien d'écoute. |
-| [paradigmfestival.com](https://www.paradigmfestival.com) | Hero vidéo aux couleurs poussées, titre géant étiré, date au-dessus du titre, **line-up typographique** (noms énormes en capitales qui remplissent toute la largeur, « B2B » en petit entre deux noms), texture de grain sur fond sombre, minimalisme et un seul CTA « Tickets » encadré. | Line-up en **Big Shoulders géant** qui remplit la largeur, avec le lycée en petit à la place du « B2B ». Grain et poussière en surimpression sur les sections sombres. Hero : possibilité d'une courte vidéo en boucle (répétitions, balances) teintée orange désert. Un seul CTA principal : « Réserver ma place · 3 € ». |
+| [wildeweide.nl](https://wildeweide.nl) | **Notre modèle de ton.** Un univers ludique, coloré et chaleureux : objets détourés qui flottent sur la page, curseur personnalisé, header avec la date à gauche, le nom au centre et un bouton « Kaarten » en pastille toujours visible. Le hero est une vidéo de concert, le ton est joueur. Les cartes line-up donnent le rôle, l'origine, une bio drôle et des liens d'écoute. | **Nos** objets détourés : enceintes, guitares, micros, câbles jack, bonnets et flocons (c'est une soirée d'hiver), qui flottent ou défilent au scroll. Curseur en forme de petite enceinte (desktop seulement). Bouton Billetterie toujours visible. Cartes de groupes : lycée, style, bio courte et drôle, lien d'écoute. |
+| [paradigmfestival.com](https://www.paradigmfestival.com) | **La finition typographique** : titre géant étiré, date au-dessus du titre, line-up en noms énormes en capitales qui remplissent toute la largeur (avec « B2B » en petit), un seul CTA « Tickets » encadré. On ne reprend pas son côté club/techno. | Line-up en **Big Shoulders géant** qui remplit la largeur, avec le lycée en petit à la place du « B2B ». Date au-dessus du titre. Un seul CTA principal : « Réserver ma place · 3 € ». Un grain léger au maximum, sans effet « poussière ». |
 
 ### Pistes concrètes pour le front (par priorité)
 
-1. **Line-up typographique géant** façon Paradigm dans `#programme`, alimenté par `artists` de `/api/featured`.
-2. **Grain / poussière** en surimpression : SVG `feTurbulence` ou PNG léger dans `assets/`, `pointer-events:none`.
-3. **Enceintes détourées** qui accompagnent le scroll (parallaxe légère) : notre version des objets de Wilde Weide.
+1. **Nouvelle image d'ouverture** : le mur d'enceintes dans un **contexte de concert**, sur une scène avec des lumières chaudes, des instruments et éventuellement une touche d'hiver. On abandonne la foule dans le désert. Idéalement une vraie photo de la salle ou des groupes, sinon une illustration.
+2. **Line-up typographique géant** façon Paradigm dans `#programme`, alimenté par `artists` de `/api/featured`.
+3. **Enceintes et objets de concert détourés** qui accompagnent le scroll (parallaxe légère) : notre version des objets de Wilde Weide.
 4. **Header** : date à gauche, bouton Billetterie collant (*sticky*), lisible sur mobile.
-5. **Hero vidéo** optionnelle (`<video muted loop playsinline>`, avec un poster qui reprend `desert.webp`), auto-hébergée et légère (moins de 3 Mo).
-6. **Micro-interactions** : survols, apparition des titres au scroll, curseur enceinte.
+5. **Hero vidéo** optionnelle : courts extraits des **répétitions des groupes** (instruments, voix, pas de DJ), en `<video muted loop playsinline>` avec un poster, auto-hébergée et légère (moins de 3 Mo).
+6. **Micro-interactions** joueuses : survols, apparition des titres au scroll, curseur enceinte.
 
 ### Garde-fous
 
+- **On est un concert, pas une rave**, et ça passe aussi par les images, les vidéos et les textes.
 - **Mobile d'abord** : le public, ce sont des lycéens sur téléphone. Le site doit charger vite en 4G : images en WebP/AVIF et lazy-load.
 - **`prefers-reduced-motion`** respecté : aucune animation imposée.
 - **CSP du back** : pas de script inline ni de CDN. Polices, vidéos et images doivent être auto-hébergées dans `front/assets/`.
