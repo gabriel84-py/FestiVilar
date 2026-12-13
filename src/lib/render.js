@@ -58,10 +58,9 @@ const dims = (it) => (it.w && it.h ? ` width="${it.w}" height="${it.h}"` : '');
 const LISTS = {
   gallery: (items) =>
     items
-      .map((it, i) => {
+      .map((it) => {
         const cls = it.size === 'band' || it.size === 'big' ? ` class="${it.size}"` : '';
-        const lazy = i === 0 && it.size === 'band' ? '' : ' loading="lazy"';
-        return `<li${cls}><img src="${esc(it.src)}"${dims(it)}${lazy} alt="${esc(it.alt ?? '')}"></li>`;
+        return `<li${cls}><img src="${esc(it.src)}"${dims(it)} loading="lazy" alt="${esc(it.alt ?? '')}"></li>`;
       })
       .join('\n        '),
   about_gallery: (items) =>

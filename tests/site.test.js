@@ -69,7 +69,7 @@ test('les modifications sont rendues côté serveur et échappées', () =>
     assert.match(html, /<title>Festival 2027 &quot;live&quot;<\/title>/);
     assert.match(html, /instagram\.com\/autre\.compte\//);
     assert.doesNotMatch(html, /festi\.vilar/);
-    assert.match(html, /<li class="band"><img src="\/assets\/img\/b\.webp" width="10" height="5" alt="&quot;&gt;&lt;img onerror=x&gt;"><\/li>/);
+    assert.match(html, /<li class="band"><img src="\/assets\/img\/b\.webp" width="10" height="5" loading="lazy" alt="&quot;&gt;&lt;img onerror=x&gt;"><\/li>/);
     assert.doesNotMatch(html, /a\.webp/);
   }));
 

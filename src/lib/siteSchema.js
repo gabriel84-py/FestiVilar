@@ -12,7 +12,6 @@ import { z } from 'zod';
 
 const GALLERY_DEFAULT = [
   { src: '/assets/img/nuit-lumieres-violettes.webp', w: 2560, h: 1444, size: 'band', alt: 'Explosion de lumières violettes au-dessus de la foule, la nuit' },
-  { src: '/assets/img/fv1-guitariste-fumee-violette.webp', w: 1200, h: 1600, size: 'big', alt: 'Un guitariste aux lunettes de soleil, fumée violette derrière lui' },
   { src: '/assets/img/fv1-foule-cornes-nuit.webp', w: 1200, h: 1600, size: 'big', alt: 'La foule fait les cornes devant le groupe, sous les lumières bleues' },
   { src: '/assets/img/nuit-guitariste-bleu.webp', w: 1600, h: 1200, size: 'normal', alt: 'Un guitariste dans la lumière bleue des projecteurs' },
   { src: '/assets/img/fv1-chanteuse-rose.webp', w: 1600, h: 1200, size: 'normal', alt: 'Une chanteuse en robe rose sur scène' },
