@@ -135,7 +135,7 @@ export const SITE = [
         intro: "Date, horaires, lieu et tarif viennent de l'événement à la une (onglet Événements).",
         fields: [
           { key: 'infos_title', type: 'text', label: 'Titre de la section', max: 60 },
-          { key: 'infos_photo', type: 'image', label: 'Photo', default: '/assets/img/coucher-soleil-food-truck.webp', help: 'Format portrait.' },
+          { key: 'infos_photo', type: 'image', label: 'Photo', default: '/assets/img/batteur-scene.webp', help: 'Format paysage.' },
           { key: 'infos_caption', type: 'text', label: 'Légende de la photo', max: 160 },
           { key: 'sum_date', type: 'text', label: 'Rubrique 1 : titre', max: 60 },
           { key: 'sum_place', type: 'text', label: 'Rubrique 2 : titre', max: 60 },
