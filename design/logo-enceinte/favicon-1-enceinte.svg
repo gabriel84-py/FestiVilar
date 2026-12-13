@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#19120e"/>
+  <g transform="scale(0.8)">
+  <!-- Enceinte : caisson, tweeter, woofer avec suspension et cache-noyau -->
+  <rect x="-20" y="-29" width="40" height="58" rx="6" fill="none" stroke="#fff1cd" stroke-width="5"/>
+  <circle cy="-15" r="5" fill="#fff1cd"/>
+  <circle cy="9" r="13" fill="none" stroke="#fff1cd" stroke-width="5"/>
+  <circle cy="9" r="4.5" fill="#fff1cd"/>
+  </g>
+</svg>

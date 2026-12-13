@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -32 64 64">
+  <!-- Mur d'enceintes en pyramide 3-2-1 (Sirāt) : caissons pleins, woofers évidés -->
+  <g fill="#fff1cd" fill-rule="evenodd">
+    <path d="M-29 12h17v17h-17z M-20.5 20.5m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+    <path d="M-8.5 12h17v17h-17z M0 20.5m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+    <path d="M12 12h17v17h-17z M20.5 20.5m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+    <path d="M-18.75 -8.5h17v17h-17z M-10.25 0m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+    <path d="M1.75 -8.5h17v17h-17z M10.25 0m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+    <path d="M-8.5 -29h17v17h-17z M0 -20.5m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"/>
+  </g>
+</svg>
