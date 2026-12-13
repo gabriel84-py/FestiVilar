@@ -11,7 +11,7 @@
   --shade:#19120ecc;
   --ground:#100902e6;
   --veil:#19120e88;
-  --warm:#fa602544;
+  --warm:#a14d241a;
   --photo:#2a1d16;
   --display:Big,Impact,sans-serif;
   --label:Saira,Arial,sans-serif;
@@ -46,14 +46,14 @@ nav a:hover,footer a:hover {text-decoration:underline;text-underline-offset:6px}
 .logo img {transition:transform .35s var(--ease)}
 .poster {position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:72px;padding-block:max(112px,16svh) max(24px,4svh);background:var(--sky)}
 .poster picture {position:absolute;inset:0;z-index:-1}
-.scene,.poster:before,.poster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.scene {object-fit:cover;object-position:50% 62%;filter:saturate(.79) sepia(.17);animation:settle 1.6s var(--ease)}
+.scene,.poster:after {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene {object-fit:cover;object-position:50% 62%}
+img.scene {filter:saturate(.79) sepia(.17);animation:settle 1.6s var(--ease)}
 video.scene {pointer-events:none;user-select:none;opacity:0;transition:opacity 1.2s var(--ease)}
 video.scene.on {opacity:1}
 @keyframes settle {from {transform:scale(1.04)}}
 /* Voile chaud (palette FV) + lisibilité du titre en haut et des infos en bas */
-.poster:before {content:"";z-index:0;pointer-events:none;background:linear-gradient(165deg,var(--warm),transparent 75%);mix-blend-mode:soft-light}
-.poster:after {content:"";z-index:0;pointer-events:none;background:linear-gradient(var(--ground),var(--veil) 40%,transparent 68%,var(--shade))}
+.poster:after {content:"";z-index:0;pointer-events:none;background:linear-gradient(var(--ground),var(--veil) 40%,transparent 68%,var(--shade)),var(--warm)}
 .poster>.title,.poster>.base {position:relative;z-index:1}
 .title h1,.title p,.base {text-shadow:0 2px 20px var(--shade)}
 .title {text-align:center;padding:0 3%}
@@ -75,7 +75,7 @@ h1,h2,h3 {font:900 clamp(52px,8vw,160px)/.98 var(--display);text-transform:upper
 footer a[href="#top"]:after {transform:rotate(-90deg);margin-left:.25em}
 :is(footer,.form,details,.actions) a[target="_blank"]:after {transform:rotate(-45deg)}
 :is(footer,.form,details) a[target="_blank"]:after {margin-left:.25em}
-.crest {position:absolute;z-index:1;bottom:0;left:50%;transform:translateX(-50%);width:clamp(144px,26vw,440px);height:clamp(44px,6svh,72px);display:flex;align-items:end;color:var(--ink)}
+.crest {position:absolute;z-index:1;bottom:-2px;left:50%;transform:translateX(-50%);width:clamp(144px,26vw,440px);height:clamp(44px,6svh,72px);display:flex;align-items:end;color:var(--ink)}
 .crest svg {display:block;width:100%;height:75%;transform-origin:bottom;transition:transform .28s var(--ease)}
 .crest:focus-visible {outline-color:var(--paper);box-shadow:none}
 @media(hover:hover){.crest:hover svg {transform:scaleY(1.13)}}
