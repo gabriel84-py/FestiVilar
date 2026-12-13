@@ -11,18 +11,18 @@ import { z } from 'zod';
 //  - seo_title / seo_description : <title> et <meta name="description">.
 
 const GALLERY_DEFAULT = [
-  { src: '/assets/img/nuit-lumieres-violettes.webp', w: 2560, h: 1444, size: 'band', alt: 'Explosion de lumières violettes au-dessus de la foule, la nuit' },
-  { src: '/assets/img/fv1-foule-cornes-nuit.webp', w: 1200, h: 1600, size: 'big', alt: 'La foule fait les cornes devant le groupe, sous les lumières bleues' },
-  { src: '/assets/img/nuit-guitariste-bleu.webp', w: 1600, h: 1200, size: 'normal', alt: 'Un guitariste dans la lumière bleue des projecteurs' },
-  { src: '/assets/img/fv1-chanteuse-rose.webp', w: 1600, h: 1200, size: 'normal', alt: 'Une chanteuse en robe rose sur scène' },
-  { src: '/assets/img/nuit-chanteur-bleu.webp', w: 1600, h: 1200, size: 'normal', alt: 'Un chanteur à pleine voix dans la lumière bleue' },
-  { src: '/assets/img/fv1-potes.webp', w: 1600, h: 1200, size: 'normal', alt: 'Des amis qui crient de joie dans le public' },
+  { src: '/assets/img/foule-nuit-bleue.webp', w: 1600, h: 1067, size: 'band', alt: 'La foule, mains levées, devant la scène baignée de lumière bleue' },
+  { src: '/assets/img/dj-lasers.webp', w: 1100, h: 1650, size: 'big', alt: 'Un DJ sous une étoile de lasers verts et rouges' },
+  { src: '/assets/img/foule-danse-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Le public qui danse dans la lumière dorée du coucher de soleil' },
+  { src: '/assets/img/groupe-faisceaux-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Un groupe sur scène au coucher du soleil, dans des faisceaux de lumière dorée' },
+  { src: '/assets/img/fille-portrait-dore.webp', w: 1600, h: 1067, size: 'normal', alt: 'Une festivalière rayonnante dans la lumière du soir' },
+  { src: '/assets/img/foule-mains-vertes.webp', w: 1600, h: 1067, size: 'normal', alt: "La foule, mains en l'air, sous les lumières vertes de la scène, la nuit" },
 ];
 
 const ABOUT_GALLERY_DEFAULT = [
-  { src: '/assets/img/fv1-chanteuse.webp', w: 1600, h: 1200, alt: 'Une chanteuse aux cheveux rouges sur scène' },
-  { src: '/assets/img/nuit-foule-eclat.webp', w: 1600, h: 1200, alt: 'La foule face à la scène à la tombée de la nuit, éclat de lumière' },
-  { src: '/assets/img/nuit-scene-lune.webp', w: 1600, h: 1200, alt: 'La scène illuminée en violet en pleine nuit, sous la lune, le public qui danse' },
+  { src: '/assets/img/groupe-foule-coucher.webp', w: 1600, h: 1067, alt: "Vue d'ensemble : un groupe sur scène devant la foule, au coucher du soleil" },
+  { src: '/assets/img/concert-faisceau-bleu.webp', w: 1600, h: 1067, alt: "Vue d'ensemble du concert la nuit, un faisceau de lumière bleue sur la foule" },
+  { src: '/assets/img/scene-ensemble-dore.webp', w: 1600, h: 1067, alt: "Vue d'ensemble de la scène et du site, dans les faisceaux dorés du soir" },
 ];
 
 const STATS_DEFAULT = [
@@ -89,7 +89,7 @@ export const SITE = [
         fields: [
           { key: 'programme_title', type: 'text', label: 'Titre de la section', max: 60 },
           { key: 'lineup_intro', type: 'textarea', label: 'Texte de présentation', max: 1000 },
-          { key: 'programme_photo', type: 'image', label: 'Photo', default: '/assets/img/foule-crepuscule.webp', help: 'Format paysage.' },
+          { key: 'programme_photo', type: 'image', label: 'Photo', default: '/assets/img/groupe-scene-coucher.webp', help: 'Format paysage.' },
           { key: 'programme_caption', type: 'text', label: 'Légende de la photo', max: 120 },
         ],
       },
