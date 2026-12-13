@@ -107,10 +107,12 @@ small {display:block;max-width:72ch;margin-top:3rem}
 #fv1 {background:var(--ink)}
 #fv1 h2 {color:var(--sun)}
 #fv1 .link {display:inline-block;margin-top:24px;font:700 clamp(20px,1.55vw,28px)/1 var(--label);text-transform:uppercase}
-.gallery {list-style:none;padding:0;margin:clamp(40px,5vw,96px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,16.5vw,300px);gap:clamp(8px,1vw,16px)}
+.gallery {list-style:none;padding:0;margin:clamp(40px,5vw,96px) 0 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,16.5vw,300px);grid-auto-flow:dense;gap:clamp(8px,1vw,16px)}
 .gallery li,.stats li,.team li {max-width:none}
 .gallery li {overflow:hidden;background:#2a1d16}
 .gallery li.wide {grid-column:span 2;grid-row:span 2}
+.gallery li.tall {grid-row:span 2}
+.gallery li.tall img {object-position:50% 35%}
 .gallery li.band {grid-column:1/-1;grid-row:span 2}
 .gallery li.band img {object-position:50% 55%}
 .gallery img {width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
